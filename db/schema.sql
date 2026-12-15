@@ -1,0 +1,39 @@
+CREATE TABLE IF NOT EXISTS inquiries (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  contact_name VARCHAR(120) NOT NULL,
+  contact_email VARCHAR(254) NOT NULL,
+  phone VARCHAR(40) NULL,
+  organization VARCHAR(160) NULL,
+  interest VARCHAR(80) NOT NULL,
+  message TEXT NOT NULL,
+  preferred_date VARCHAR(30) NULL,
+  child_age INT NULL,
+  participant_count INT NULL,
+  activity_preferences VARCHAR(500) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS registrations (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  guardian_name VARCHAR(120) NOT NULL,
+  guardian_email VARCHAR(254) NOT NULL,
+  guardian_phone VARCHAR(40) NULL,
+  participant_name VARCHAR(80) NOT NULL,
+  participant_age INT NOT NULL,
+  program VARCHAR(160) NOT NULL,
+  preferred_session VARCHAR(160) NULL,
+  notes TEXT NULL,
+  guardian_consent_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+);
+
+CREATE TABLE IF NOT EXISTS posts (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  title VARCHAR(160) NOT NULL,
+  body TEXT NOT NULL,
+  image_path VARCHAR(255) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+);
