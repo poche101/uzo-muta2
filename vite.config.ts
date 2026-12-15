@@ -15,7 +15,7 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
-  // Node server for GoDaddy (cPanel Node.js app or a VPS). Lovable's own
-  // build still pins its Cloudflare preset and ignores this.
-  nitro: { preset: "node-server" },
+  // Vercel sets VERCEL=1 and expects the Build Output API in .vercel/output.
+  // GoDaddy and local builds stay on the Node server preset.
+  nitro: { preset: process.env.VERCEL ? "vercel" : "node-server" },
 });
