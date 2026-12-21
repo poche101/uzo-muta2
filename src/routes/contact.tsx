@@ -1,8 +1,8 @@
-import { Instagram, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 
 import { InquiryForm } from "@/components/site/LeadForms";
-import { PageIntro, SiteLayout } from "@/components/site/SiteLayout";
+import { PageIntro, SiteLayout, SocialLinks } from "@/components/site/SiteLayout";
 import discoveryImage from "@/assets/session-bowl.jpg";
 
 export const Route = createFileRoute("/contact")({
@@ -31,8 +31,8 @@ function ContactPage() {
               <h2>Let’s start a conversation.</h2>
               <p>Send a note with a little context and the Uzo Muta STEM team can follow up with you.</p>
               <div className="contact-list">
-                <a className="contact-email" href="mailto:admin@uzomuta.com"><Mail aria-hidden="true" /> <span>Email</span> <span>admin@uzomuta.com</span></a>
-                <a className="contact-social" href="https://www.instagram.com/uzomutastemprogram" target="_blank" rel="noreferrer"><Instagram aria-hidden="true" /> Instagram</a>
+                <a className="contact-email" href="mailto:admin@uzomuta.com"><Mail aria-hidden="true" /> <span>admin@uzomuta.com</span></a>
+                <SocialLinks className="contact-socials" />
               </div>
             </div>
             <InquiryForm />

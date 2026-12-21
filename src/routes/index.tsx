@@ -2,6 +2,8 @@ import { useEffect, useRef } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { FallAfterSchool } from "@/components/site/FallAfterSchool";
+import { Testimonials } from "@/components/site/Testimonials";
 import { programs } from "@/lib/site-data";
 import heroVideo from "@/assets/fall-2026.mp4";
 import heroPoster from "@/assets/fall-2026-2.jpg";
@@ -11,7 +13,7 @@ import spaceThree from "@/assets/session-bowl.jpg";
 import spaceFour from "@/assets/fall-2025-3.jpg";
 import spaceFive from "@/assets/summer-2025-1.jpg";
 import spaceSix from "@/assets/fall-2025-4.jpg";
-import joinImage from "@/assets/fall-2025-3.jpg";
+import joinImage from "@/assets/summer-2025-2.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -99,10 +101,10 @@ function HomePage() {
         <div className="site-content">
           <h2>Why choose Uzo Muta STEM</h2>
           <p>
-            Uzo Muta means “Path to Learn.” Sessions start with a question learners can test, then give them time to build, notice what happened, and try again.
+            Learn it. Build it. Understand it. Uzo Muta means “Path to Learn,” and our hands-on STEAM program helps children understand not only what happens, but how and why it happens, and how to use that knowledge to solve problems.
           </p>
           <p>
-            Children come to Uzo Muta to make — ideas, confidence, curiosity, and a clearer sense of what they can figure out next.
+            Sessions are hands-on and predominantly screen-free, building creativity, critical thinking, collaboration and perseverance. No prior STEM experience is required. Just bring curiosity, imagination and a willingness to explore!
           </p>
           <Link className="hub-btn hub-btn--light" to="/about">Learn about us</Link>
         </div>
@@ -122,8 +124,12 @@ function HomePage() {
         </div>
       </section>
 
+      <FallAfterSchool />
+
+      <Testimonials />
+
       <section className="hub-join">
-        <img src={joinImage} alt="" />
+        <img className="hub-join__photo" src={joinImage} alt="" />
         <div className="hub-join__veil" aria-hidden="true" />
         <div className="site-content hub-join__copy">
           <h2>Join the Uzo Muta community</h2>

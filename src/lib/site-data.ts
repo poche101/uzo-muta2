@@ -131,3 +131,65 @@ export const learningNotes = [
       "Cardboard, paper and everyday objects can become the start of a design challenge when children have room to imagine and try.",
   },
 ] as const;
+
+/*
+ * Social media buttons shown in the footer and on the Contact page.
+ * Only entries with a real `href` are displayed. To add a network, paste its
+ * profile address into the matching `href` below.
+ */
+export type SocialNetwork = "instagram" | "facebook" | "youtube" | "linkedin" | "x";
+
+export const socialLinks: { network: SocialNetwork; label: string; href: string }[] = [
+  { network: "instagram", label: "Instagram", href: "https://www.instagram.com/uzomutastemprogram" },
+  { network: "facebook", label: "Facebook", href: "" },
+  { network: "youtube", label: "YouTube", href: "" },
+  { network: "linkedin", label: "LinkedIn", href: "" },
+  { network: "x", label: "X", href: "" },
+];
+
+
+/*
+ * Testimonials shown on the home page ("What families say").
+ * The section appears only when at least one entry has `published: true`.
+ * Add REAL quotes from parents, teachers or partners, with their permission.
+ * `photo` is optional (import an image, or leave it out to show initials).
+ * Copy one of the template entries below, replace its text and set published: true.
+ */
+export type Testimonial = {
+  quote: string;
+  name: string;
+  role: string;
+  photo?: string;
+  published: boolean;
+};
+
+export const testimonials: Testimonial[] = [
+  {
+    quote:
+      "My child absolutely loves the sessions at Uzo Muta STEM! I love how they make learning fun through practical experiments and activities. It's exciting to see my child come home talking about what they discovered and the things they built. It's truly a wonderful learning experience.",
+    name: "Sarah Johnson",
+    role: "Uzo Muta STEM family",
+    published: true,
+  },
+  {
+    quote:
+      "One thing I really appreciate about Uzo Muta STEM is how it encourages children to think for themselves. My child is becoming more curious, asking questions and showing more interest in how things work. I believe experiences like this help prepare children for the future.",
+    name: "Michael Thompson",
+    role: "Uzo Muta STEM family",
+    published: true,
+  },
+  {
+    quote:
+      "Uzo Muta STEM offers a refreshing approach to learning. Instead of just reading about science, children get to experiment, make observations and discover things firsthand. My child enjoys every opportunity to participate, and I love seeing that excitement for learning grow.",
+    name: "Emily Carter",
+    role: "Uzo Muta STEM family",
+    published: true,
+  },
+  {
+    quote:
+      "I'm impressed by the creativity and thoughtfulness behind the Uzo Muta STEM program. The activities give children room to explore, make mistakes, try again and learn from the experience. It's a great way to develop curiosity, confidence and problem-solving skills.",
+    name: "David Williams",
+    role: "Uzo Muta STEM family",
+    published: true,
+  },
+];

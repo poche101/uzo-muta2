@@ -1,9 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight, CalendarDays, CircleHelp, ClipboardPen, Compass, Facebook, FlaskConical, Images, Instagram, Mail, Menu, PartyPopper, X } from "lucide-react";
+import { ArrowRight, CalendarDays, CircleHelp, ClipboardPen, Compass, Facebook, FlaskConical, Images, Instagram, Linkedin, Mail, Menu, PartyPopper, X, Youtube } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import logoUrl from "@/assets/uzomuta-logo.png";
+import { socialLinks, type SocialNetwork } from "@/lib/site-data";
 
 export type SitePage = "home" | "about" | "programs" | "birthday" | "events" | "gallery" | "learning" | "contact" | "faq" | "register";
 export type SitePath = "/" | "/about" | "/programs" | "/birthday-parties" | "/events" | "/gallery" | "/learning" | "/contact" | "/faq" | "/register";
@@ -17,6 +18,32 @@ const navigation: { label: string; to: SitePath; page: SitePage }[] = [
   { label: "Learning", to: "/learning", page: "learning" },
   { label: "Contact", to: "/contact", page: "contact" },
 ];
+
+const socialIcons: Record<SocialNetwork, ReactNode> = {
+  instagram: <Instagram aria-hidden="true" />,
+  facebook: <Facebook aria-hidden="true" />,
+  youtube: <Youtube aria-hidden="true" />,
+  linkedin: <Linkedin aria-hidden="true" />,
+  x: (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  ),
+};
+
+export function SocialLinks({ className }: { className?: string }) {
+  const links = socialLinks.filter((link) => link.href);
+  if (links.length === 0) return null;
+  return (
+    <div className={className}>
+      {links.map((link) => (
+        <a key={link.network} href={link.href} target="_blank" rel="noreferrer">
+          {socialIcons[link.network]}<span>{link.label}</span>
+        </a>
+      ))}
+    </div>
+  );
+}
 
 export function ActionLink({
   to,
@@ -88,13 +115,15 @@ export function SectionHeading({
   );
 }
 
+const loaderWord = "Path to Learn";
+
 export function SiteLoader() {
   const [phase, setPhase] = useState<"show" | "leave" | "gone">("show");
 
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const hold = window.setTimeout(() => setPhase("leave"), reduce ? 280 : 1200);
-    const gone = window.setTimeout(() => setPhase("gone"), reduce ? 420 : 1900);
+    const hold = window.setTimeout(() => setPhase("leave"), reduce ? 280 : 2300);
+    const gone = window.setTimeout(() => setPhase("gone"), reduce ? 420 : 3300);
     return () => {
       window.clearTimeout(hold);
       window.clearTimeout(gone);
@@ -103,15 +132,66 @@ export function SiteLoader() {
 
   if (phase === "gone") return null;
 
+  const flask = "M50 14V50L24 104Q18 118 34 118H86Q102 118 96 104L70 50V14";
+
   return (
     <div className="site-loader" data-phase={phase} role="status" aria-live="polite">
-      <div className="site-loader__mark">
-        <div className="site-loader__stage">
-          <span className="site-loader__ring" aria-hidden="true" />
-          <span className="site-loader__ring site-loader__ring--inner" aria-hidden="true" />
-          <img src={logoUrl} alt="" />
+      <span className="site-loader__panel site-loader__panel--top" aria-hidden="true" />
+      <span className="site-loader__panel site-loader__panel--bottom" aria-hidden="true" />
+
+      <div className="site-loader__content">
+        <div className="site-loader__stage" aria-hidden="true">
+          <svg className="site-loader__svg" viewBox="-10 0 140 140" fill="none">
+            <defs>
+              <clipPath id="loader-flask">
+                <path d={`${flask}Z`} />
+              </clipPath>
+              <linearGradient id="loader-liquid" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="oklch(0.9 0.15 95)" />
+                <stop offset="1" stopColor="oklch(0.74 0.15 85)" />
+              </linearGradient>
+            </defs>
+
+            <g className="site-loader__orbit" transform="rotate(-24 60 74)">
+              <ellipse cx="60" cy="74" rx="64" ry="20" />
+              <circle r="3.2">
+                <animateMotion dur="2.6s" repeatCount="indefinite" path="M-4 74a64 20 0 1 0 128 0a64 20 0 1 0 -128 0" />
+              </circle>
+            </g>
+            <g className="site-loader__orbit site-loader__orbit--b" transform="rotate(34 60 74)">
+              <ellipse cx="60" cy="74" rx="64" ry="20" />
+              <circle r="2.6">
+                <animateMotion dur="3.4s" repeatCount="indefinite" path="M124 74a64 20 0 1 0 -128 0a64 20 0 1 0 128 0" />
+              </circle>
+            </g>
+
+            <g clipPath="url(#loader-flask)">
+              <g className="site-loader__liquid">
+                <path
+                  className="site-loader__wave"
+                  d="M-60 0q15 -7 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V160H-60Z"
+                  fill="url(#loader-liquid)"
+                />
+              </g>
+              <circle className="site-loader__bubble site-loader__bubble--1" cx="48" cy="112" r="3.2" />
+              <circle className="site-loader__bubble site-loader__bubble--2" cx="64" cy="112" r="2.2" />
+              <circle className="site-loader__bubble site-loader__bubble--3" cx="76" cy="112" r="3.6" />
+              <circle className="site-loader__bubble site-loader__bubble--4" cx="57" cy="112" r="1.8" />
+            </g>
+
+            <path className="site-loader__glass" d={flask} pathLength="1" />
+            <path className="site-loader__rim" d="M44 14H76" pathLength="1" />
+          </svg>
         </div>
-        <span className="site-loader__track" aria-hidden="true"><span /></span>
+
+        <p className="site-loader__word" aria-hidden="true">
+          {loaderWord.split("").map((char, index) => (
+            <span key={index} style={{ ["--c" as string]: index }}>
+              {char === " " ? "\u00A0" : char}
+            </span>
+          ))}
+        </p>
+        <p className="site-loader__brand" aria-hidden="true">Uzo Muta STEM</p>
       </div>
       <span className="sr-only">Loading Uzo Muta STEM</span>
     </div>
@@ -220,20 +300,10 @@ export function SiteLayout({ page, children }: { page: SitePage; children: React
             <ul>
               <li><a href="mailto:admin@uzomuta.com"><Mail aria-hidden="true" /> admin@uzomuta.com</a></li>
             </ul>
-            <div className="site-footer__social">
-              <a href="https://www.instagram.com/uzomutastemprogram" target="_blank" rel="noreferrer">
-                <Instagram aria-hidden="true" /> Instagram
-              </a>
-              <a href="mailto:admin@uzomuta.com">
-                <Mail aria-hidden="true" /> Email
-              </a>
-              <span role="img" aria-label="Facebook · Uzo Muta STEM">
-                <Facebook aria-hidden="true" />
-              </span>
-            </div>
+            <SocialLinks className="site-footer__social" />
           </div>
           <div className="site-footer__bottom">
-            <p>© Uzo Muta STEM</p>
+            <p>© {new Date().getFullYear()} Uzo Muta STEM</p>
             <p>Curiosity, creativity and learning by doing.</p>
           </div>
         </div>

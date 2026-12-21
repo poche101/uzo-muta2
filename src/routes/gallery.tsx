@@ -63,7 +63,7 @@ function GalleryPage() {
         <PageIntro
           eyebrow="After school"
           title="A table, a question, and time to try."
-          description="Photos and video from Fall After School and 2025 Summer, where learners test an idea and watch what changes."
+          description="Photos and video from Fall After School and 2025 Summer. Browse them to see what a session looks like, from the materials on the table to how learners test an idea and watch what changes."
           image={{ src: photo2026b, alt: "Children gathered around a table for a water activity" }}
         />
       </div>

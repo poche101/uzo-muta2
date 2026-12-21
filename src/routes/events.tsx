@@ -26,9 +26,20 @@ function EventsPage() {
           <ActionLink to="/contact">Ask about upcoming dates</ActionLink>
         </PageIntro>
       </div>
+      <section className="section-block forest-band">
+        <div className="site-content">
+          <SectionHeading eyebrow="What your child will do" title="A session, step by step." description="Every session follows the same simple rhythm for learners ages 5-12, whether it is after school, over the summer or at a weekend event." />
+          <div className="steps-grid steps-grid--four">
+            <article><span className="steps-grid__number">01</span><h3>Ask</h3><p>Each session opens with a question or challenge learners can test for themselves.</p></article>
+            <article><span className="steps-grid__number">02</span><h3>Build</h3><p>Learners set up materials, such as cups, sticks, eggs and samples, and plan what to try.</p></article>
+            <article><span className="steps-grid__number">03</span><h3>Test</h3><p>They compare results, notice what changed and talk through why with their group.</p></article>
+            <article><span className="steps-grid__number">04</span><h3>Try again</h3><p>Learners adjust the idea and test it once more, so they learn from every attempt.</p></article>
+          </div>
+        </div>
+      </section>
       <section className="section-block section-block--compact">
         <div className="site-content">
-          <SectionHeading eyebrow="Recent and upcoming" title="A shared question can start anywhere." description="The galleries show what learners did in each session, so families can see the kind of afternoon a child will have. Contact Uzo Muta STEM to ask about the next date." />
+          <SectionHeading eyebrow="Recent and upcoming" title="A shared question can start anywhere." description="Each gallery is a photo record of a real session. Browse them to see the materials, the teamwork and the kind of afternoon your child can expect, then contact Uzo Muta STEM to ask about the next date." />
           <div className="event-list">
             {[
               { title: "2026 Fall After School", description: "Learners set up cups of water, tested wooden sticks, compared what happened, and talked through the result together.", to: "/gallery" as const, hash: "fall-2026", link: "See the gallery" },
