@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { programNames } from "@/lib/site-data";
+import { registrationPrograms } from "@/lib/site-data";
 
 export const inquiryInterests = [
   "General question",
@@ -44,7 +44,8 @@ export const registrationSchema = z.object({
   guardianPhone: optionalText(40),
   participantName: z.string().trim().min(1, "Enter the child's first name.").max(80),
   participantAge: z.number().int().nonnegative("Enter the age in whole years."),
-  program: z.enum(programNames),
+  program: z.enum(registrationPrograms),
+  location: z.string().trim().min(2, "Enter a location.").max(160),
   preferredSession: optionalText(160),
   notes: optionalText(2000),
   guardianConsent: z.literal(true, "A parent or guardian must agree before submitting."),

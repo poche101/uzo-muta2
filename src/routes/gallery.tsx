@@ -87,7 +87,7 @@ function GalleryPage() {
       ) : null}
       <section className="section-block section-block--compact" id="fall-2026">
         <div className="site-content">
-          <SectionHeading eyebrow="2026 Fall After School" title="Cups, sticks, and a closer look." />
+          <SectionHeading eyebrow="2026 Fall After School" title="Cups, sticks, and a closer look." description="Learners set out cups of water, tested wooden sticks, compared the results, and talked about what changed." />
           <figure className="session-video">
             <video controls playsInline preload="metadata" poster={photo2026c}>
               <source src={video2026} type="video/mp4" />
@@ -106,7 +106,7 @@ function GalleryPage() {
       </section>
       <section className="section-block section-block--compact" id="summer-2025">
         <div className="site-content">
-          <SectionHeading eyebrow="2025 Summer" title="A classroom full of questions." />
+          <SectionHeading eyebrow="2025 Summer" title="A classroom full of questions." description="Learners sat with name cards, followed the lesson together, and examined colored samples in a tray." />
           <div className="photo-grid">
             {summer2025.map((item) => (
               <figure className="photo-tile" key={item.caption}>
@@ -119,7 +119,7 @@ function GalleryPage() {
       </section>
       <section className="section-block section-block--compact" id="fall-2025">
         <div className="site-content">
-          <SectionHeading eyebrow="2025 Fall After School" title="The same kind of afternoon, a year earlier." />
+          <SectionHeading eyebrow="2025 Fall After School" title="The same kind of afternoon, a year earlier." description="Learners started the session together, tested eggs in water, and watched an instructor pour while they looked closely." />
           <figure className="session-video">
             <video controls playsInline preload="metadata" poster={photo2025c}>
               <source src={video2025} type="video/mp4" />

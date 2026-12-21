@@ -10,6 +10,7 @@ type Registration = {
   participant_name: string;
   participant_age: number;
   program: string;
+  location: string | null;
   preferred_session: string | null;
   notes: string | null;
   created_at: string;
@@ -51,6 +52,7 @@ function RegistrationsPage() {
                   <td>{row.participant_name}, age {row.participant_age}</td>
                   <td>
                     {row.program}
+                    {row.location ? <span>{row.location}</span> : null}
                     {row.preferred_session ? <span>{row.preferred_session}</span> : null}
                   </td>
                   <td>{row.notes || "—"}</td>

@@ -28,12 +28,12 @@ function EventsPage() {
       </div>
       <section className="section-block section-block--compact">
         <div className="site-content">
-          <SectionHeading eyebrow="Recent and upcoming" title="A shared question can start anywhere." description="Fall After School and 2025 Summer are on the gallery. Contact Uzo Muta STEM to ask about the next session." />
+          <SectionHeading eyebrow="Recent and upcoming" title="A shared question can start anywhere." description="The galleries show what learners did in each session, so families can see the kind of afternoon a child will have. Contact Uzo Muta STEM to ask about the next date." />
           <div className="event-list">
             {[
-              { title: "2026 Fall After School", description: "Learners tried a hands-on challenge with cups of water and wooden sticks.", to: "/gallery" as const, hash: "fall-2026", link: "See the gallery" },
-              { title: "2025 Fall After School", description: "Learners tested eggs in water and watched a pour at the table.", to: "/gallery" as const, hash: "fall-2025", link: "See the gallery" },
-              { title: "2025 Summer", description: "Learners gathered for a summer session and looked closely at colored samples.", to: "/gallery" as const, hash: "summer-2025", link: "See the gallery" },
+              { title: "2026 Fall After School", description: "Learners set up cups of water, tested wooden sticks, compared what happened, and talked through the result together.", to: "/gallery" as const, hash: "fall-2026", link: "See the gallery" },
+              { title: "2025 Fall After School", description: "Learners listened for the next step, tested whether an egg would stay in water, and watched a careful pour at the table.", to: "/gallery" as const, hash: "fall-2025", link: "See the gallery" },
+              { title: "2025 Summer", description: "Learners gathered at name cards, followed a classroom lesson, and looked closely at colored samples and the pattern in the wells.", to: "/gallery" as const, hash: "summer-2025", link: "See the gallery" },
               { title: "STEM workshops", description: "Project-based sessions built around a theme, question or shared interest.", to: "/contact" as const, hash: undefined, link: "Ask us" },
               { title: "Seasonal camps", description: "A chance to explore creative challenges and experiments together.", to: "/contact" as const, hash: undefined, link: "Ask us" },
               { title: "Special events", description: "Focused learning experiences for schools, families and community groups.", to: "/contact" as const, hash: undefined, link: "Ask us" },

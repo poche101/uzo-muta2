@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS registrations (
   participant_name VARCHAR(80) NOT NULL,
   participant_age INT NOT NULL,
   program VARCHAR(160) NOT NULL,
+  location VARCHAR(160) NULL,
   preferred_session VARCHAR(160) NULL,
   notes TEXT NULL,
   guardian_consent_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,

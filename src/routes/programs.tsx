@@ -37,7 +37,7 @@ function ProgramsPage() {
                   <h3>{program.name}</h3>
                   <p>{program.summary}</p>
                   <Link className="program-card__link" to={program.slug === "birthday-parties" ? "/birthday-parties" : "/register"}>
-                    {program.slug === "birthday-parties" ? "Plan a party" : "Ask about this program"}<ArrowRight aria-hidden="true" />
+                    {program.slug === "birthday-parties" ? "Plan a party" : program.slug === "summer-camps" ? "Save My Spot" : program.slug === "after-school" ? "Join the Club" : "Ask about this program"}<ArrowRight aria-hidden="true" />
                   </Link>
                 </div>
               </article>

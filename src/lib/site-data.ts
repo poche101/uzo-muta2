@@ -1,29 +1,28 @@
 import waterGroup from "@/assets/fall-2026-2.jpg";
-import waterClose from "@/assets/fall-2026-3.jpg";
 import waterPair from "@/assets/fall-2026-1.jpg";
 import waterCompare from "@/assets/fall-2026-4.jpg";
 import eggTest from "@/assets/session-eggs.jpg";
-import bowlPour from "@/assets/session-bowl.jpg";
 import fallRoom from "@/assets/fall-2025-3.jpg";
+import summerRoom from "@/assets/summer-2025-2.jpg";
 
 export const programs = [
   {
     slug: "after-school",
     name: "After-School STEM",
-    category: "Keep the questions going",
+    category: "Where curious kids build big.",
     summary:
-      "A hands-on space to explore science, technology, engineering and math beyond the school day.",
+      "After the bell, Uzo Muta STEM turns learning into play. Kids ages 5-12 experiment, build, and problem-solve in small, supportive groups, and they build confidence along the way.",
     image: waterGroup,
     imageAlt: "Children working with cups of water and wooden sticks",
   },
   {
     slug: "summer-camps",
     name: "STEM Summer Camps",
-    category: "Big ideas, built together",
+    category: "Dream it. Build it. Blast off!",
     summary:
-      "Seasonal learning filled with creative projects, experiments and challenges to solve as a team.",
-    image: waterClose,
-    imageAlt: "Learners testing wooden sticks in cups of water",
+      "Uzo Muta STEM Summer Camp turns curious kids ages 5-12 into inventors, engineers, and explorers. Every day brings hands-on experiments, building challenges, and team projects, so kids go home with new skills, new friends, and big ideas.",
+    image: summerRoom,
+    imageAlt: "Learners seated at tables during a summer session, with name cards in front of them",
   },
   {
     slug: "workshops",
@@ -31,8 +30,8 @@ export const programs = [
     category: "A day to discover",
     summary:
       "Focused, project-based sessions shaped around a shared question, theme or special occasion.",
-    image: bowlPour,
-    imageAlt: "An instructor pouring water while two children watch",
+    image: fallRoom,
+    imageAlt: "Learners and an instructor gathered in the room for a session",
   },
   {
     slug: "engineering",
@@ -81,7 +80,15 @@ export const programs = [
   },
 ] as const;
 
-export const programNames = programs.map((program) => program.name) as [string, ...string[]];
+export const registrationPrograms = [
+  "After school",
+  "Summer",
+  "Feb/April break",
+  "Weekend events",
+  "Other",
+] as const;
+
+export const programNames = registrationPrograms;
 
 export const programHighlights = [
   {

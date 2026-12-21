@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { createInquiry, createRegistration } from "@/lib/submissions.functions";
 import { inquiryInterests, inquirySchema, registrationSchema } from "@/lib/submission-schemas";
-import { programs } from "@/lib/site-data";
+import { registrationPrograms } from "@/lib/site-data";
 
 type SubmitState = "idle" | "sending" | "success" | "error";
 
@@ -200,6 +200,7 @@ export function RegistrationForm() {
       participantName: readFormText(formData, "participantName"),
       participantAge: Number(readFormText(formData, "participantAge")),
       program: readFormText(formData, "program"),
+      location: readFormText(formData, "location"),
       preferredSession: readFormText(formData, "preferredSession"),
       notes: readFormText(formData, "notes"),
       guardianConsent: consent,
@@ -252,8 +253,12 @@ export function RegistrationForm() {
           <FieldLabel htmlFor="registration-program">Program of interest</FieldLabel>
           <select id="registration-program" name="program" className="form-control" defaultValue="" required>
             <option value="" disabled>Select a program</option>
-            {programs.map((program) => <option key={program.slug} value={program.name}>{program.name}</option>)}
+            {registrationPrograms.map((program) => <option key={program} value={program}>{program}</option>)}
           </select>
+        </div>
+        <div>
+          <FieldLabel htmlFor="registration-location">Location</FieldLabel>
+          <Input id="registration-location" name="location" autoComplete="address-level2" required maxLength={160} placeholder="City or area" />
         </div>
         <div>
           <FieldLabel htmlFor="participant-name">Child’s first name</FieldLabel>

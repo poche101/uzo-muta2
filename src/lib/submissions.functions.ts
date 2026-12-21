@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { getPool } from "@/lib/db.server";
+import { ensureRegistrationLocation, getPool } from "@/lib/db.server";
 import { inquirySchema, registrationSchema } from "@/lib/submission-schemas";
 
 function nullableText(value: string | undefined) {
@@ -49,11 +49,12 @@ export const createRegistration = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     if (data.website?.trim()) return { ok: true };
 
+    await ensureRegistrationLocation();
     await insertRow(
       `INSERT INTO registrations (
         guardian_name, guardian_email, guardian_phone, participant_name,
-        participant_age, program, preferred_session, notes
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        participant_age, program, location, preferred_session, notes
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         data.guardianName,
         data.guardianEmail,
@@ -61,6 +62,7 @@ export const createRegistration = createServerFn({ method: "POST" })
         data.participantName,
         data.participantAge,
         data.program,
+        data.location,
         nullableText(data.preferredSession),
         nullableText(data.notes),
       ],

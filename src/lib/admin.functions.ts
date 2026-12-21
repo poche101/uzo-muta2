@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
 import { assertAdmin, adminConfigured, clearAdminCookie, credentialsMatch, readAdminSession, writeAdminCookie } from "@/lib/admin-auth.server";
-import { ensureContentTable, getPool } from "@/lib/db.server";
+import { ensureContentTable, ensureRegistrationLocation, getPool } from "@/lib/db.server";
 import { removeUpload, saveUpload } from "@/lib/uploads.server";
 
 const loginSchema = z.object({
@@ -70,9 +70,10 @@ export const getAdminOverview = createServerFn({ method: "GET" }).handler(async 
 export const listRegistrations = createServerFn({ method: "GET" }).handler(async () => {
   assertAdmin();
   try {
+    await ensureRegistrationLocation();
     const [rows] = await getPool().query(
       `SELECT id, guardian_name, guardian_email, guardian_phone, participant_name, participant_age,
-              program, preferred_session, notes, DATE_FORMAT(created_at, '%Y-%m-%d %H:%i') AS created_at
+              program, location, preferred_session, notes, DATE_FORMAT(created_at, '%Y-%m-%d %H:%i') AS created_at
        FROM registrations ORDER BY id DESC LIMIT 200`,
     );
     return rows;

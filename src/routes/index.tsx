@@ -1,13 +1,17 @@
+import { useEffect, useRef } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
-import { SiteLayout, ActionLink } from "@/components/site/SiteLayout";
+import { SiteLayout } from "@/components/site/SiteLayout";
 import { programs } from "@/lib/site-data";
-import heroImage from "@/assets/fall-2026-2.jpg";
-import discoveryImage from "@/assets/session-bowl.jpg";
-import roboticsImage from "@/assets/fall-2026-1.jpg";
-import scienceImage from "@/assets/session-eggs.jpg";
-import technologyImage from "@/assets/fall-2026-4.jpg";
-import engineeringImage from "@/assets/fall-2026-3.jpg";
+import heroVideo from "@/assets/fall-2026.mp4";
+import heroPoster from "@/assets/fall-2026-2.jpg";
+import spaceOne from "@/assets/fall-2026-1.jpg";
+import spaceTwo from "@/assets/summer-2025-2.jpg";
+import spaceThree from "@/assets/session-bowl.jpg";
+import spaceFour from "@/assets/fall-2025-3.jpg";
+import spaceFive from "@/assets/summer-2025-1.jpg";
+import spaceSix from "@/assets/fall-2025-4.jpg";
+import joinImage from "@/assets/fall-2025-3.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,164 +27,112 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const benefits = [
-  { title: "A question worth chasing", copy: "Each session starts with something learners can wonder about, then test." },
-  { title: "Skills they can use", copy: "Science, design, and problem-solving show up while a project is still in their hands." },
-  { title: "Room to try again", copy: "A first model is a starting point. Adjusting it is part of the work." },
-  { title: "Made for the group", copy: "After-school sessions, workshops, camps, and visits shaped for schools and families." },
-];
+const offerings = programs.slice(0, 6);
 
-const pillars = [
-  {
-    title: "Science",
-    copy: "Observe, predict, and notice what changes when an experiment gets a fair test.",
-    image: scienceImage,
-    alt: "Cups of water holding eggs during a hands-on test",
-  },
-  {
-    title: "Technology",
-    copy: "Use approachable tools, from simple builds to coding ideas, to turn a plan into something that works.",
-    image: technologyImage,
-    alt: "Two boys comparing cups of water and holding wooden sticks",
-  },
-  {
-    title: "Engineering",
-    copy: "Sketch it, build it, and improve it. Every wobble is information for the next version.",
-    image: engineeringImage,
-    alt: "Children testing wooden sticks in cups of water",
-  },
-  {
-    title: "Math",
-    copy: "Measurement, pattern, and careful counting show up whenever a design has to fit and hold.",
-    image: roboticsImage,
-    alt: "Two learners at a table of water cups, with an adult nearby",
-  },
-];
-
-const faqs = [
-  { question: "What ages can take part?", answer: "Age ranges depend on the program. Share the learner’s age and the activity you have in mind, and we can point you to a current option." },
-  { question: "How do I request a place?", answer: "A parent or guardian can send a registration request through the form. Sending it starts the conversation. It is not a confirmed place." },
-  { question: "Do I pay when I register?", answer: "No payment is collected on the form. Pricing and next steps are discussed directly." },
+const spacePhotos = [
+  { src: spaceOne, alt: "Two learners at a table of water cups, with an adult nearby" },
+  { src: spaceTwo, alt: "Learners seated at tables during a summer session, with every face in view" },
+  { src: spaceThree, alt: "An instructor pouring water while two children watch" },
+  { src: spaceFour, alt: "Learners and an instructor gathered in the room, with the full group in view" },
+  { src: spaceFive, alt: "Learners gathered around name cards in a summer session" },
+  { src: spaceSix, alt: "An instructor welcoming learners at the start of a session" },
 ];
 
 function HomePage() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+      video.removeAttribute("autoplay");
+    }
+  }, []);
+
   return (
     <SiteLayout page="home">
-      <section className="lab-hero">
-        <div className="lab-hero__photo" aria-hidden="true">
-          <img src={heroImage} alt="" />
-        </div>
-        <div className="lab-hero__veil" aria-hidden="true" />
-        <div className="lab-hero__card">
-          <h1>Ask a question. Then make the answer.</h1>
-          <p className="lab-hero__accent">Imagine it. Build it. Try again.</p>
-          <ActionLink to="/register">Register for a program</ActionLink>
-          <p className="lab-hero__note"><strong>Uzo Muta</strong> means “Path to Learn.”</p>
-        </div>
-      </section>
-
-      <section className="lab-split">
-        <div className="lab-split__media">
-          <img src={discoveryImage} alt="An instructor pouring water while two children watch" />
-        </div>
-        <div className="lab-split__copy">
-          <h2>Why hands-on STEM stays with them</h2>
-          <p>
-            Parents, schools, and community partners come looking for a place where curiosity has somewhere to go.
-            Learners leave with a project they tested themselves, and a clearer sense of what they can figure out next.
-          </p>
-          <p className="lab-split__label">What learners practice</p>
-          <ul>
-            {benefits.map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}.</strong> {item.copy}
-              </li>
-            ))}
-          </ul>
-          <ActionLink to="/programs">See current programs</ActionLink>
-        </div>
-      </section>
-
-      <section className="lab-studio">
-        <div className="lab-studio__copy">
-          <h2>A room built for trying</h2>
-          <p>
-            Workshops, after-school sessions, and special visits give young makers a table, a question, and time to see an idea through.
-          </p>
-          <ActionLink to="/about">Get to know us</ActionLink>
-        </div>
-        <div className="lab-studio__media">
-          <img src={roboticsImage} alt="Two learners at a table of water cups, with an adult nearby" />
-        </div>
-      </section>
-
-      <section className="lab-steps">
-        <div className="site-content">
-          <h2>Get started in 3 easy steps</h2>
-          <ol>
-            <li><strong>Ask.</strong> Tell us the ages, the group, and what you are curious about.</li>
-            <li><strong>Choose.</strong> Pick a program, workshop, camp, or a visit shaped for your school or family.</li>
-            <li><strong>Make.</strong> Learners build, test, and take the next question home with them.</li>
-          </ol>
-          <ActionLink to="/contact">Start a conversation</ActionLink>
-        </div>
-      </section>
-
-      <section className="section-block">
-        <div className="site-content lab-offer">
-          <div>
-            <h2>Explore what is on offer</h2>
-            <ul>
-              {programs.slice(0, 6).map((program) => (
-                <li key={program.slug}>{program.name}</li>
-              ))}
-            </ul>
-            <ActionLink to="/programs" variant="outline">All programs</ActionLink>
-          </div>
-          <div className="lab-offer__photo">
-            <img src={engineeringImage} alt="Children testing wooden sticks in cups of water" />
+      <section className="hub-hero">
+        <video
+          ref={videoRef}
+          className="hub-hero__video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster={heroPoster}
+          aria-hidden="true"
+        >
+          <source src={heroVideo} type="video/mp4" />
+        </video>
+        <div className="hub-hero__veil" aria-hidden="true" />
+        <div className="hub-hero__copy">
+          <h1>Uzo Muta STEM: Path to Learn</h1>
+          <p>A hands-on STEM program created to give children meaningful opportunities to explore science, technology, engineering, and innovation through doing.</p>
+          <div className="hub-hero__actions">
+            <Link className="hub-btn" to="/programs">See our programs</Link>
+            <Link className="hub-btn hub-btn--ghost" to="/contact">Schedule a visit</Link>
           </div>
         </div>
       </section>
 
-      <section className="section-block section-block--compact lab-pillars">
+      <section className="hub-programs">
         <div className="site-content">
-          <h2>Science, technology, engineering, and math in the same project</h2>
-          <div className="pillar-grid">
-            {pillars.map((pillar) => (
-              <article key={pillar.title}>
-                <img src={pillar.image} alt={pillar.alt} />
-                <h3>{pillar.title}</h3>
-                <p>{pillar.copy}</p>
+          <h2>Program Offerings</h2>
+          <div className="hub-program-grid">
+            {offerings.map((program) => (
+              <article className="hub-program-card" key={program.slug}>
+                <img src={program.image} alt={program.imageAlt} />
+                <h3>{program.name}</h3>
+                <p className="hub-program-card__line">{program.category}</p>
+                <p>{program.summary}</p>
+                <Link className="hub-btn" to={program.slug === "birthday-parties" ? "/birthday-parties" : program.slug === "after-school" || program.slug === "summer-camps" ? "/register" : "/programs"}>
+                  {program.slug === "summer-camps" ? "Save My Spot" : program.slug === "after-school" ? "Join the Club" : "Learn More"}
+                </Link>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-block section-block--compact">
-        <div className="site-content lab-faq">
-          <div>
-            <h2>Questions families ask first</h2>
-            <Link className="text-link" to="/faq">Read all answers</Link>
-          </div>
-          <div className="faq-list">
-            {faqs.map((item) => (
-              <details className="faq-item" key={item.question}>
-                <summary>{item.question}</summary>
-                <p>{item.answer}</p>
-              </details>
+      <section className="hub-why">
+        <div className="site-content">
+          <h2>Why choose Uzo Muta STEM</h2>
+          <p>
+            Uzo Muta means “Path to Learn.” Sessions start with a question learners can test, then give them time to build, notice what happened, and try again.
+          </p>
+          <p>
+            Children come to Uzo Muta to make — ideas, confidence, curiosity, and a clearer sense of what they can figure out next.
+          </p>
+          <Link className="hub-btn hub-btn--light" to="/about">Learn about us</Link>
+        </div>
+      </section>
+
+      <section className="hub-space">
+        <div className="site-content">
+          <h2>A room built for hands-on learning</h2>
+          <p>
+            Workshops, after-school sessions, and special visits give young makers a table, a question, and time to see an idea through.
+          </p>
+          <div className="hub-space__grid">
+            {spacePhotos.map((photo) => (
+              <img key={photo.src} src={photo.src} alt={photo.alt} />
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section-block section-block--compact">
-        <div className="site-content callout-band">
-          <h2>Have a question, a group, or a celebration in mind?</h2>
-          <div className="flex flex-wrap gap-3">
-            <ActionLink to="/contact">Get in touch</ActionLink>
-            <ActionLink to="/birthday-parties" variant="outline">Birthday parties</ActionLink>
+      <section className="hub-join">
+        <img src={joinImage} alt="" />
+        <div className="hub-join__veil" aria-hidden="true" />
+        <div className="site-content hub-join__copy">
+          <h2>Join the Uzo Muta community</h2>
+          <p>
+            Register for a program, plan a birthday celebration, or write with a question about a group, a school visit, or a session.
+          </p>
+          <div className="hub-hero__actions">
+            <Link className="hub-btn" to="/register">Register</Link>
+            <Link className="hub-btn hub-btn--ghost" to="/contact">Contact us</Link>
           </div>
         </div>
       </section>

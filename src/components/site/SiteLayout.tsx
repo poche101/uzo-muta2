@@ -181,6 +181,10 @@ export function SiteLayout({ page, children }: { page: SitePage; children: React
         </nav>
       </header>
 
+      <div className="site-announce">
+        <p>Hands-on STEM sessions for curious learners. <Link to="/register">Register</Link></p>
+      </div>
+
       <main className="site-main">{children}</main>
 
       <footer className="site-footer">
@@ -191,7 +195,7 @@ export function SiteLayout({ page, children }: { page: SitePage; children: React
                 <img src={logoUrl} alt="Uzo Muta STEM" />
               </span>
             </Link>
-            <p>A hands-on path to learn, make and explore the ideas shaping tomorrow.</p>
+            <p>Uzo Muta STEM: hands-on science, technology, engineering, and math for ages 5-12.</p>
           </div>
           <div className="site-footer__column">
             <h2>Explore</h2>
@@ -217,8 +221,11 @@ export function SiteLayout({ page, children }: { page: SitePage; children: React
               <li><a href="mailto:admin@uzomuta.com"><Mail aria-hidden="true" /> admin@uzomuta.com</a></li>
             </ul>
             <div className="site-footer__social">
-              <a href="https://www.instagram.com/uzomutastemprogram" target="_blank" rel="noreferrer" aria-label="Instagram">
-                <Instagram aria-hidden="true" />
+              <a href="https://www.instagram.com/uzomutastemprogram" target="_blank" rel="noreferrer">
+                <Instagram aria-hidden="true" /> Instagram
+              </a>
+              <a href="mailto:admin@uzomuta.com">
+                <Mail aria-hidden="true" /> Email
               </a>
               <span role="img" aria-label="Facebook · Uzo Muta STEM">
                 <Facebook aria-hidden="true" />

@@ -32,6 +32,22 @@ export function getPool() {
 }
 
 let contentTable: Promise<void> | undefined;
+let locationColumn: Promise<void> | undefined;
+
+export function ensureRegistrationLocation() {
+  if (!locationColumn) {
+    locationColumn = getPool()
+      .query("ALTER TABLE registrations ADD COLUMN location VARCHAR(160) NULL")
+      .then(() => undefined)
+      .catch((error: unknown) => {
+        const message = error instanceof Error ? error.message : "";
+        if (message.includes("Duplicate column")) return;
+        locationColumn = undefined;
+        throw error;
+      });
+  }
+  return locationColumn;
+}
 
 export function ensureContentTable() {
   if (!contentTable) {

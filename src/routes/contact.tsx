@@ -31,8 +31,8 @@ function ContactPage() {
               <h2>Let’s start a conversation.</h2>
               <p>Send a note with a little context and the Uzo Muta STEM team can follow up with you.</p>
               <div className="contact-list">
-                <a href="mailto:admin@uzomuta.com"><Mail aria-hidden="true" /> admin@uzomuta.com</a>
-                <a href="https://www.instagram.com/uzomutastemprogram" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram aria-hidden="true" /></a>
+                <a className="contact-email" href="mailto:admin@uzomuta.com"><Mail aria-hidden="true" /> <span>Email</span> <span>admin@uzomuta.com</span></a>
+                <a className="contact-social" href="https://www.instagram.com/uzomutastemprogram" target="_blank" rel="noreferrer"><Instagram aria-hidden="true" /> Instagram</a>
               </div>
             </div>
             <InquiryForm />

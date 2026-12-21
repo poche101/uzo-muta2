@@ -4,7 +4,7 @@ import { ActionLink, PageIntro, SiteLayout } from "@/components/site/SiteLayout"
 import roboticsImage from "@/assets/fall-2025-3.jpg";
 
 const questions = [
-  { question: "What ages can take part?", answer: "Age ranges depend on the program. Contact Uzo Muta STEM with the learner’s age and the activity you have in mind for current details." },
+  { question: "What ages can take part?", answer: "Uzo Muta STEM programs are for ages 5-12. Contact us with the learner’s age and the activity you have in mind for current details." },
   { question: "How do I request a place?", answer: "A parent or guardian can send a registration request through the form. Submitting the form is not a confirmed place." },
   { question: "Do I pay when I register?", answer: "No payment is collected through the registration form. Current pricing and next steps can be discussed directly." },
   { question: "Where are programs held?", answer: "Program locations and session details have not been published here yet. Please ask about current options." },
