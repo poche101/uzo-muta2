@@ -2457,11 +2457,6 @@
   object-position: center 30%;
 }
 
-/* The montage keeps its subject right of centre, clear of the headline */
-.hub-hero__video {
-  object-position: 62% center;
-}
-
 .hub-hero__veil,
 .hub-join__veil {
   position: absolute;

@@ -242,6 +242,10 @@
   font-size: 1.3rem;
 }
 
+.about-difference-band .section-eyebrow {
+  font-size: 1.3rem;
+}
+
 .about-difference > p {
   color: color-mix(in oklab, var(--primary-foreground) 92%, transparent);
   font-size: 1.08rem;
