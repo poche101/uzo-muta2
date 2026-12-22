@@ -4,6 +4,7 @@ import { Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import logoUrl from "@/assets/uzomuta-logo.png";
+import navLogoUrl from "@/assets/uzomuta-logo-transparent.png";
 import { socialLinks, type SocialNetwork } from "@/lib/site-data";
 
 export type SitePage = "home" | "about" | "programs" | "birthday" | "events" | "gallery" | "learning" | "contact" | "faq" | "register";
@@ -208,7 +209,7 @@ export function SiteLayout({ page, children }: { page: SitePage; children: React
         <div className="site-header__inner">
           <Link className="site-logo" to="/" aria-label="Uzo Muta STEM home" onClick={() => setMenuOpen(false)}>
             <span className="site-logo__image">
-              <img src={logoUrl} alt="Uzo Muta STEM" />
+              <img src={navLogoUrl} alt="Uzo Muta STEM" />
             </span>
           </Link>
 

@@ -856,6 +856,9 @@
 
 .forest-band .section-eyebrow {
   color: var(--brand-gold);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  -webkit-text-stroke: 0.45px currentColor;
 }
 
 .forest-band .section-eyebrow::before {
@@ -2452,6 +2455,11 @@
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
+}
+
+/* The montage keeps its subject right of centre, clear of the headline */
+.hub-hero__video {
+  object-position: 62% center;
 }
 
 .hub-hero__veil,
