@@ -31,7 +31,7 @@ function ProgramsPage() {
           <div className="program-grid">
             {programs.map((program) => (
               <article className="program-card" key={program.slug}>
-                <div className="program-card__image"><img src={program.image} alt={program.imageAlt} loading="lazy" /></div>
+                <div className="program-card__image"><img src={program.image} alt={program.imageAlt} loading="lazy" style={{ objectPosition: program.imagePosition }} /></div>
                 <div className="program-card__body">
                   <p className="program-card__category">{program.category}</p>
                   <h3>{program.name}</h3>

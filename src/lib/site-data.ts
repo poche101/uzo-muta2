@@ -1,8 +1,10 @@
 import waterGroup from "@/assets/fall-2026-2.jpg";
-import waterPair from "@/assets/fall-2026-1.jpg";
-import waterCompare from "@/assets/fall-2026-4.jpg";
-import eggTest from "@/assets/session-eggs.jpg";
-import fallRoom from "@/assets/fall-2025-3.jpg";
+import workshopImg from "@/assets/summer-2025-s25-01.jpg";
+import engineeringImg from "@/assets/summer-2025-s25-11.jpg";
+import scienceImg from "@/assets/summer-2025-s25-07.jpg";
+import technologyImg from "@/assets/summer-2025-s25-13.jpg";
+import customImg from "@/assets/summer-2025-s25-05.jpg";
+import birthdayImg from "@/assets/summer-2025-s25-04.jpg";
 import summerRoom from "@/assets/summer-2025-2.jpg";
 
 export const programs = [
@@ -13,6 +15,7 @@ export const programs = [
     summary:
       "After the bell, Uzo Muta STEM turns learning into play. Kids ages 5-12 experiment, build, and problem-solve in small, supportive groups, and they build confidence along the way.",
     image: waterGroup,
+    imagePosition: "center 18%",
     imageAlt: "Children working with cups of water and wooden sticks",
   },
   {
@@ -22,6 +25,7 @@ export const programs = [
     summary:
       "Uzo Muta STEM Summer Camp turns curious kids ages 5-12 into inventors, engineers, and explorers. Every day brings hands-on experiments, building challenges, and team projects, so kids go home with new skills, new friends, and big ideas.",
     image: summerRoom,
+    imagePosition: "center 40%",
     imageAlt: "Learners seated at tables during a summer session, with name cards in front of them",
   },
   {
@@ -30,8 +34,9 @@ export const programs = [
     category: "A day to discover",
     summary:
       "Focused, project-based sessions shaped around a shared question, theme or special occasion.",
-    image: fallRoom,
-    imageAlt: "Learners and an instructor gathered in the room for a session",
+    image: workshopImg,
+    imagePosition: "center 30%",
+    imageAlt: "An instructor holding up a sample while learners gather around a table to look",
   },
   {
     slug: "engineering",
@@ -39,8 +44,9 @@ export const programs = [
     category: "Imagine · make · improve",
     summary:
       "Turn a first idea into a model, test what works and learn from every new attempt.",
-    image: waterPair,
-    imageAlt: "Two learners at a table of water cups, with an adult nearby",
+    image: engineeringImg,
+    imagePosition: "center 40%",
+    imageAlt: "Two learners building a model with wooden craft sticks and small blocks",
   },
   {
     slug: "science",
@@ -48,8 +54,9 @@ export const programs = [
     category: "Look a little closer",
     summary:
       "Observe, predict, experiment and make sense of the surprising things happening around us.",
-    image: eggTest,
-    imageAlt: "Cups of water holding eggs during a hands-on test",
+    image: scienceImg,
+    imagePosition: "center 55%",
+    imageAlt: "Learners working together with test tubes, colored liquids and a knee joint model",
   },
   {
     slug: "technology",
@@ -57,8 +64,9 @@ export const programs = [
     category: "Create what comes next",
     summary:
       "Explore coding ideas, robotics and digital creativity through approachable projects.",
-    image: waterCompare,
-    imageAlt: "Two boys comparing cups of water and holding wooden sticks",
+    image: technologyImg,
+    imagePosition: "center 45%",
+    imageAlt: "Learners and an instructor building at a table beneath a screen showing a build guide",
   },
   {
     slug: "custom-programs",
@@ -66,8 +74,9 @@ export const programs = [
     category: "Made for your group",
     summary:
       "A collaborative starting point for schools, recreation departments and community partners.",
-    image: fallRoom,
-    imageAlt: "Learners gathered in the room for an after-school session",
+    image: customImg,
+    imagePosition: "center 58%",
+    imageAlt: "An instructor and a group of learners gathered around a table",
   },
   {
     slug: "birthday-parties",
@@ -75,8 +84,9 @@ export const programs = [
     category: "A celebration with a spark",
     summary:
       "Bring friends together for a celebration centered on hands-on projects and discovery.",
-    image: waterGroup,
-    imageAlt: "Children gathered around a table for a hands-on activity",
+    image: birthdayImg,
+    imagePosition: "center 28%",
+    imageAlt: "Two smiling learners standing beside the leg model they built",
   },
 ] as const;
 

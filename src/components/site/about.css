@@ -1,0 +1,311 @@
+/* About page styles. Loaded by src/routes/about.tsx, so they do not depend on styles.css. */
+
+.about-letters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 0 0 3.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.about-letters li {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.5rem 1.1rem 0.5rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--brand-forest);
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 0 12px 22px -18px oklch(0.2 0.05 160 / 70%);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-letters li:hover {
+  transform: translateY(-3px);
+}
+
+.about-letters li span {
+  display: grid;
+  width: 2.3rem;
+  height: 2.3rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand-forest);
+  color: var(--brand-gold);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+}
+
+.about-tracks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+.track-card {
+  position: relative;
+  padding: 2.2rem 2rem 2rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--brand-soft);
+  box-shadow: 0 30px 50px -40px oklch(0.2 0.05 160 / 70%);
+}
+
+.track-card::before {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--brand-forest), var(--brand-gold));
+  content: "";
+}
+
+.track-card__head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.3rem;
+}
+
+.track-card__badge {
+  display: grid;
+  flex: 0 0 auto;
+  width: 4.4rem;
+  height: 4.4rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand-forest);
+  box-shadow: 0 0 0 5px oklch(0.84 0.16 91 / 35%);
+  color: var(--brand-gold);
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+}
+
+.track-card h3 {
+  color: var(--brand-forest);
+  font-size: 1.7rem;
+  line-height: 1.1;
+}
+
+.track-card__sub {
+  margin-top: 0.3rem;
+  color: #2f5a41;
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.track-card > p,
+.track-card__callout p,
+.mission p {
+  color: #3a3a3a;
+  line-height: 1.75;
+}
+
+.track-card > p {
+  margin-top: 0.8rem;
+}
+
+.track-card__label {
+  margin-top: 1.6rem;
+  color: var(--brand-forest);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip-list li {
+  padding: 0.42rem 0.9rem;
+  border: 1px solid oklch(0.34 0.085 160 / 25%);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--brand-forest);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.chip-list--gold li {
+  border-color: oklch(0.74 0.15 85 / 70%);
+  background: oklch(0.96 0.07 95);
+}
+
+.mission-grid {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+}
+
+.mission {
+  padding: 1rem 1.1rem;
+  border-left: 4px solid var(--brand-gold);
+  border-radius: 0 12px 12px 0;
+  background: #fff;
+}
+
+.mission strong {
+  color: var(--brand-forest);
+  font-size: 1.05rem;
+}
+
+.mission p {
+  margin-top: 0.3rem;
+  font-size: 0.97rem;
+}
+
+.track-card__callout {
+  margin-top: 1.7rem;
+  padding: 1.2rem 1.3rem;
+  border-radius: 16px;
+  background: var(--brand-forest);
+}
+
+.track-card__callout strong {
+  color: var(--brand-gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.track-card__callout p {
+  margin-top: 0.6rem;
+  color: #fff;
+}
+
+.flow-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.8rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  counter-reset: flow;
+  list-style: none;
+}
+
+.flow-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #fff;
+  font-size: 0.95rem;
+  counter-increment: flow;
+}
+
+.flow-list li::before {
+  display: grid;
+  flex: 0 0 auto;
+  width: 1.7rem;
+  height: 1.7rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand-gold);
+  color: var(--brand-forest);
+  font-size: 0.78rem;
+  font-weight: 800;
+  content: counter(flow);
+}
+
+.track-card {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s ease;
+}
+
+.track-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 40px 60px -38px oklch(0.2 0.05 160 / 80%);
+}
+
+.about-difference {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+  margin-top: 2.5rem;
+}
+
+.about-difference h3 {
+  color: var(--brand-gold);
+  font-size: 1.3rem;
+}
+
+.about-difference > p {
+  color: color-mix(in oklab, var(--primary-foreground) 92%, transparent);
+  font-size: 1.08rem;
+  line-height: 1.75;
+}
+
+.skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-chips li {
+  padding: 0.5rem 1rem;
+  border: 1px solid oklch(0.84 0.12 85 / 55%);
+  border-radius: 999px;
+  background: oklch(1 0 0 / 8%);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.about-measure {
+  margin: 3rem 0 0;
+  padding: 1.6rem 1.8rem;
+  border-left: 4px solid var(--brand-gold);
+  border-radius: 0 14px 14px 0;
+  background: oklch(1 0 0 / 8%);
+}
+
+.about-measure p {
+  color: #fff;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1.65;
+}
+
+.about-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.4rem;
+}
+
+@media (max-width: 56rem) {
+  .about-tracks,
+  .about-difference {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .track-card {
+    padding: 2rem 1.4rem 1.6rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .flow-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .track-card__head {
+    align-items: flex-start;
+  }
+}

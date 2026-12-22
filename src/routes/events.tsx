@@ -1,6 +1,8 @@
 import { CalendarDays } from "lucide-react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
+import { FallAfterSchool } from "@/components/site/FallAfterSchool";
+import { SummerShowcase } from "@/components/site/SummerShowcase";
 import { ActionLink, PageIntro, SiteLayout, SectionHeading } from "@/components/site/SiteLayout";
 import sessionPhoto from "@/assets/fall-2026-2.jpg";
 
@@ -37,6 +39,8 @@ function EventsPage() {
           </div>
         </div>
       </section>
+      <FallAfterSchool />
+      <SummerShowcase />
       <section className="section-block section-block--compact">
         <div className="site-content">
           <SectionHeading eyebrow="Recent and upcoming" title="A shared question can start anywhere." description="Each gallery is a photo record of a real session. Browse them to see the materials, the teamwork and the kind of afternoon your child can expect, then contact Uzo Muta STEM to ask about the next date." />
@@ -44,7 +48,7 @@ function EventsPage() {
             {[
               { title: "2026 Fall After School", description: "Learners set up cups of water, tested wooden sticks, compared what happened, and talked through the result together.", to: "/gallery" as const, hash: "fall-2026", link: "See the gallery" },
               { title: "2025 Fall After School", description: "Learners listened for the next step, tested whether an egg would stay in water, and watched a careful pour at the table.", to: "/gallery" as const, hash: "fall-2025", link: "See the gallery" },
-              { title: "2025 Summer", description: "Learners gathered at name cards, followed a classroom lesson, and looked closely at colored samples and the pattern in the wells.", to: "/gallery" as const, hash: "summer-2025", link: "See the gallery" },
+              { title: "2025 Summer", description: "Learners built models from craft sticks and tubing, tested them with syringes, worked through math on the whiteboard, and compared colored liquids in test tubes.", to: "/gallery" as const, hash: "summer-2025", link: "See the gallery" },
               { title: "STEM workshops", description: "Project-based sessions built around a theme, question or shared interest.", to: "/contact" as const, hash: undefined, link: "Ask us" },
               { title: "Seasonal camps", description: "A chance to explore creative challenges and experiments together.", to: "/contact" as const, hash: undefined, link: "Ask us" },
               { title: "Special events", description: "Focused learning experiences for schools, families and community groups.", to: "/contact" as const, hash: undefined, link: "Ask us" },

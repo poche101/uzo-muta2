@@ -2,17 +2,20 @@ import { useEffect, useRef } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { SiteLayout } from "@/components/site/SiteLayout";
-import { FallAfterSchool } from "@/components/site/FallAfterSchool";
 import { Testimonials } from "@/components/site/Testimonials";
 import { programs } from "@/lib/site-data";
 import heroVideo from "@/assets/fall-2026.mp4";
 import heroPoster from "@/assets/fall-2026-2.jpg";
-import spaceOne from "@/assets/fall-2026-1.jpg";
+import newOne from "@/assets/summer-2025-s25-03.jpg";
+import newTwo from "@/assets/summer-2025-s25-07.jpg";
+import newThree from "@/assets/summer-2025-s25-05.jpg";
+import newFour from "@/assets/summer-2025-s25-13.jpg";
+import { HomeHighlights } from "@/components/site/HomeHighlights";
 import spaceTwo from "@/assets/summer-2025-2.jpg";
 import spaceThree from "@/assets/session-bowl.jpg";
-import spaceFour from "@/assets/fall-2025-3.jpg";
+import newFive from "@/assets/summer-2025-s25-14.jpg";
 import spaceFive from "@/assets/summer-2025-1.jpg";
-import spaceSix from "@/assets/fall-2025-4.jpg";
+import newSix from "@/assets/summer-2025-s25-12.jpg";
 import joinImage from "@/assets/summer-2025-2.jpg";
 
 export const Route = createFileRoute("/")({
@@ -32,12 +35,15 @@ export const Route = createFileRoute("/")({
 const offerings = programs.slice(0, 6);
 
 const spacePhotos = [
-  { src: spaceOne, alt: "Two learners at a table of water cups, with an adult nearby" },
-  { src: spaceTwo, alt: "Learners seated at tables during a summer session, with every face in view" },
-  { src: spaceThree, alt: "An instructor pouring water while two children watch" },
-  { src: spaceFour, alt: "Learners and an instructor gathered in the room, with the full group in view" },
-  { src: spaceFive, alt: "Learners gathered around name cards in a summer session" },
-  { src: spaceSix, alt: "An instructor welcoming learners at the start of a session" },
+  { src: spaceTwo, pos: "center 28%", alt: "Learners seated at tables during a summer session, with every face in view" },
+  { src: newOne, pos: "center 42%", alt: "Learners standing around a round table with their instructor, working with their hands" },
+  { src: newTwo, pos: "center 55%", alt: "Learners working together with test tubes, colored liquids and a knee joint model" },
+  { src: spaceThree, pos: "center 28%", alt: "An instructor pouring water while two children watch" },
+  { src: newThree, pos: "center 58%", alt: "An instructor and a group of learners gathered around a table" },
+  { src: newFive, pos: "center 40%", alt: "An instructor helping learners fill syringes and tubing" },
+  { src: newFour, pos: "center 45%", alt: "Learners and an instructor building at a table beneath a screen showing a build guide" },
+  { src: spaceFive, pos: "center 28%", alt: "Learners gathered around name cards in a summer session" },
+  { src: newSix, pos: "center 55%", alt: "Two learners building with craft sticks while an instructor watches" },
 ];
 
 function HomePage() {
@@ -84,8 +90,8 @@ function HomePage() {
           <div className="hub-program-grid">
             {offerings.map((program) => (
               <article className="hub-program-card" key={program.slug}>
-                <img src={program.image} alt={program.imageAlt} />
-                <h3>{program.name}</h3>
+                <img src={program.image} alt={program.imageAlt} style={{ objectPosition: program.imagePosition }} />
+                <h3>{program.name.split("&").flatMap((part, i) => (i === 0 ? [part] : [<span className="amp" key={i}>&amp;</span>, part]))}</h3>
                 <p className="hub-program-card__line">{program.category}</p>
                 <p>{program.summary}</p>
                 <Link className="hub-btn" to={program.slug === "birthday-parties" ? "/birthday-parties" : program.slug === "after-school" || program.slug === "summer-camps" ? "/register" : "/programs"}>
@@ -110,6 +116,8 @@ function HomePage() {
         </div>
       </section>
 
+      <HomeHighlights />
+
       <section className="hub-space">
         <div className="site-content">
           <h2>A room built for hands-on learning</h2>
@@ -118,13 +126,11 @@ function HomePage() {
           </p>
           <div className="hub-space__grid">
             {spacePhotos.map((photo) => (
-              <img key={photo.src} src={photo.src} alt={photo.alt} />
+              <img key={photo.src} src={photo.src} alt={photo.alt} style={{ objectPosition: photo.pos }} loading="lazy" />
             ))}
           </div>
         </div>
       </section>
-
-      <FallAfterSchool />
 
       <Testimonials />
 

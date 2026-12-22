@@ -31,14 +31,15 @@ const socialIcons: Record<SocialNetwork, ReactNode> = {
   ),
 };
 
-export function SocialLinks({ className }: { className?: string }) {
+export function SocialLinks({ className, iconOnly = false }: { className?: string; iconOnly?: boolean }) {
   const links = socialLinks.filter((link) => link.href);
   if (links.length === 0) return null;
   return (
     <div className={className}>
       {links.map((link) => (
-        <a key={link.network} href={link.href} target="_blank" rel="noreferrer">
-          {socialIcons[link.network]}<span>{link.label}</span>
+        <a key={link.network} href={link.href} target="_blank" rel="noreferrer" aria-label={iconOnly ? link.label : undefined} title={iconOnly ? link.label : undefined}>
+          {socialIcons[link.network]}
+          {iconOnly ? null : <span>{link.label}</span>}
         </a>
       ))}
     </div>
@@ -297,10 +298,12 @@ export function SiteLayout({ page, children }: { page: SitePage; children: React
           </div>
           <div className="site-footer__column">
             <h2>Say hello</h2>
-            <ul>
-              <li><a href="mailto:admin@uzomuta.com"><Mail aria-hidden="true" /> admin@uzomuta.com</a></li>
-            </ul>
-            <SocialLinks className="site-footer__social" />
+            <div className="site-footer__social">
+              <a href="mailto:admin@uzomuta.com" aria-label="Email admin@uzomuta.com" title="admin@uzomuta.com">
+                <Mail aria-hidden="true" />
+              </a>
+              <SocialLinks className="site-footer__social-links" iconOnly />
+            </div>
           </div>
           <div className="site-footer__bottom">
             <p>© {new Date().getFullYear()} Uzo Muta STEM</p>
