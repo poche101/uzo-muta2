@@ -5,6 +5,7 @@ import scienceImg from "@/assets/lab-pipetting.jpg";
 import engineeringImg from "@/assets/eng-balloon-car.jpg";
 import biomedImg from "@/assets/summer-2025-s25-11.jpg";
 import customImg from "@/assets/summer-2025-s25-05.jpg";
+import roboticsImg from "@/assets/stem-robotics.jpg";
 import birthdayImg from "@/assets/summer-2025-s25-04.jpg";
 
 /*
@@ -147,6 +148,10 @@ export const learningAreas: Program[] = [
       "Children build simple robots from batteries, circuits, switches, motors and mechanical parts, and learn why each part is needed.",
     activities: ["Building electrical circuits", "Constructing simple robots", "Designing motorized creations"],
     outcomes: ["Critical thinking", "Creativity and innovation", "Confidence and independence"],
+    // Stock/illustrative image, not UzoMuta learners. Replace with a real session photo when available.
+    image: roboticsImg,
+    imagePosition: "center 50%",
+    imageAlt: "Illustration of children assembling a motorized robot kit",
     details: { ...baseDetails },
   },
 ];
