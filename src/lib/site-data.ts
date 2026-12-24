@@ -2,10 +2,10 @@ import afterSchoolImg from "@/assets/fall-2026-2.jpg";
 import summerCampImg from "@/assets/lab-coats-trio.jpg";
 import workshopImg from "@/assets/summer-2025-s25-01.jpg";
 import scienceImg from "@/assets/lab-pipetting.jpg";
-import engineeringImg from "@/assets/eng-balloon-car.jpg";
 import biomedImg from "@/assets/summer-2025-s25-11.jpg";
 import customImg from "@/assets/summer-2025-s25-05.jpg";
-import roboticsImg from "@/assets/stem-robotics.jpg";
+import roboticsImg from "@/assets/eng-balloon-car.jpg";
+import engineeringImg2 from "@/assets/summer-2025-s25-09.jpg";
 import birthdayImg from "@/assets/summer-2025-s25-04.jpg";
 
 /*
@@ -120,9 +120,9 @@ export const learningAreas: Program[] = [
       "Children work like engineers: define the problem, pick materials, build a prototype and improve it using what the test shows.",
     activities: ["Balloon-powered cars and force", "Structures and civil engineering missions", "Choosing materials against design constraints"],
     outcomes: ["Problem-solving", "Creativity and innovation", "Resilience and perseverance"],
-    image: engineeringImg,
+    image: engineeringImg2,
     imagePosition: "center 45%",
-    imageAlt: "A balloon-powered car built by a learner",
+    imageAlt: "Two learners building with craft sticks, small blocks and tubing",
     details: { ...baseDetails },
   },
   {
@@ -148,10 +148,10 @@ export const learningAreas: Program[] = [
       "Children build simple robots from batteries, circuits, switches, motors and mechanical parts, and learn why each part is needed.",
     activities: ["Building electrical circuits", "Constructing simple robots", "Designing motorized creations"],
     outcomes: ["Critical thinking", "Creativity and innovation", "Confidence and independence"],
-    // Stock/illustrative image, not UzoMuta learners. Replace with a real session photo when available.
+    // Closest real photo available. Swap for a real robotics photo when you have one.
     image: roboticsImg,
-    imagePosition: "center 50%",
-    imageAlt: "Illustration of children assembling a motorized robot kit",
+    imagePosition: "center 45%",
+    imageAlt: "A balloon-powered car built by a learner",
     details: { ...baseDetails },
   },
 ];
