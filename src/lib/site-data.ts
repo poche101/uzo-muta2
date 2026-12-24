@@ -1,94 +1,210 @@
-import waterGroup from "@/assets/fall-2026-2.jpg";
+import afterSchoolImg from "@/assets/fall-2026-2.jpg";
+import summerCampImg from "@/assets/lab-coats-trio.jpg";
 import workshopImg from "@/assets/summer-2025-s25-01.jpg";
-import engineeringImg from "@/assets/summer-2025-s25-11.jpg";
-import scienceImg from "@/assets/summer-2025-s25-07.jpg";
-import technologyImg from "@/assets/summer-2025-s25-13.jpg";
+import scienceImg from "@/assets/lab-pipetting.jpg";
+import engineeringImg from "@/assets/eng-balloon-car.jpg";
+import biomedImg from "@/assets/summer-2025-s25-11.jpg";
 import customImg from "@/assets/summer-2025-s25-05.jpg";
 import birthdayImg from "@/assets/summer-2025-s25-04.jpg";
-import summerRoom from "@/assets/summer-2025-2.jpg";
 
-export const programs = [
+/*
+ * PROGRAM DETAILS
+ * Fill in any empty value below and it appears on the site automatically.
+ * Empty values show "To be announced" so nothing is invented.
+ * Set `open: true` and a real `registrationUrl` when registration opens.
+ * While `open` is false the button reads "Join Our Interest List".
+ */
+export type ProgramDetails = {
+  grades: string;
+  location: string;
+  dates: string;
+  times: string;
+  fees: string;
+  open: boolean;
+  registrationUrl: string; // internal path like "/register" or a full https:// link
+};
+
+export type Program = {
+  slug: string;
+  name: string;
+  kind: "format" | "area" | "other";
+  tagline: string;
+  summary: string;
+  activities: string[];
+  outcomes: string[];
+  image?: string;
+  imagePosition?: string;
+  imageAlt?: string;
+  details: ProgramDetails;
+};
+
+const baseDetails: ProgramDetails = {
+  grades: "Grades K-5 (ages 5-12)",
+  location: "",
+  dates: "",
+  times: "",
+  fees: "",
+  open: false,
+  registrationUrl: "/register",
+};
+
+/** Programs are the FORMATS families choose from. Learning areas are what children explore inside them. */
+export const programFormats: Program[] = [
   {
     slug: "after-school",
     name: "After-School STEM",
-    category: "Where curious kids build big.",
+    kind: "format",
+    tagline: "Weekly sessions that connect ideas to evidence.",
     summary:
-      "After the bell, Uzo Muta STEM turns learning into play. Kids ages 5-12 experiment, build, and problem-solve in small, supportive groups, and they build confidence along the way.",
-    image: waterGroup,
+      "A recurring program where children investigate one concept at a time, from why liquids behave the way they do to how a simple circuit works, and apply it to a real challenge.",
+    activities: ["Water, density and surface tension investigations", "Building simple circuits and motorized models", "Designing, testing and improving a prototype"],
+    outcomes: ["Scientific curiosity and understanding", "Critical thinking", "Confidence and independence"],
+    image: afterSchoolImg,
     imagePosition: "center 18%",
-    imageAlt: "Children working with cups of water and wooden sticks",
+    imageAlt: "Children working with cups of water and wooden sticks at an after-school session",
+    details: { ...baseDetails },
   },
   {
     slug: "summer-camps",
     name: "STEM Summer Camps",
-    category: "Dream it. Build it. Blast off!",
+    kind: "format",
+    tagline: "Multi-day missions with a real problem to solve.",
     summary:
-      "Uzo Muta STEM Summer Camp turns curious kids ages 5-12 into inventors, engineers, and explorers. Every day brings hands-on experiments, building challenges, and team projects, so kids go home with new skills, new friends, and big ideas.",
-    image: summerRoom,
-    imagePosition: "center 40%",
-    imageAlt: "Learners seated at tables during a summer session, with name cards in front of them",
+      "Longer sessions let children work through a complete project, such as developing an artificial limb or testing a structure, and explain what they learned, how it works and why.",
+    activities: ["Biomedical engineering: hydraulic arms and prosthetic limbs", "Chemistry and biology laboratory work in lab coats", "Presenting a finished project and explaining the science behind it"],
+    outcomes: ["Problem-solving", "Collaboration and teamwork", "Resilience and perseverance"],
+    image: summerCampImg,
+    imagePosition: "center 30%",
+    imageAlt: "Three children in lab coats and goggles smiling at a summer camp",
+    details: { ...baseDetails },
   },
   {
     slug: "workshops",
     name: "Workshops & Special Events",
-    category: "A day to discover",
+    kind: "format",
+    tagline: "One focused session around one big question.",
     summary:
-      "Focused, project-based sessions shaped around a shared question, theme or special occasion.",
+      "Single sessions for families, schools and community groups, built around a theme and designed so children leave able to explain what they discovered.",
+    activities: ["A guided investigation on a single theme", "A hands-on build with a take-home explanation", "Group discussion of what happened and why"],
+    outcomes: ["Creativity and innovation", "Application of knowledge to real-world challenges", "Collaboration and teamwork"],
     image: workshopImg,
     imagePosition: "center 30%",
     imageAlt: "An instructor holding up a sample while learners gather around a table to look",
+    details: { ...baseDetails },
+  },
+];
+
+/** Learning areas appear inside every format. */
+export const learningAreas: Program[] = [
+  {
+    slug: "science",
+    name: "Science & Chemistry",
+    kind: "area",
+    tagline: "Observe, predict, measure, explain.",
+    summary:
+      "Children use real laboratory tools such as pipettes, graduated cylinders and well plates to see how substances interact and to explain why.",
+    activities: ["Chemical reactions between substances", "Density towers and surface tension", "DNA and the biology of living things"],
+    outcomes: ["Scientific curiosity and understanding", "Critical thinking"],
+    image: scienceImg,
+    imagePosition: "center 30%",
+    imageAlt: "A girl in a lab coat using a pipette",
+    details: { ...baseDetails },
   },
   {
     slug: "engineering",
     name: "Engineering & Design",
-    category: "Imagine · make · improve",
+    kind: "area",
+    tagline: "Design it, test it, find out why it works.",
     summary:
-      "Turn a first idea into a model, test what works and learn from every new attempt.",
+      "Children work like engineers: define the problem, pick materials, build a prototype and improve it using what the test shows.",
+    activities: ["Balloon-powered cars and force", "Structures and civil engineering missions", "Choosing materials against design constraints"],
+    outcomes: ["Problem-solving", "Creativity and innovation", "Resilience and perseverance"],
     image: engineeringImg,
-    imagePosition: "center 40%",
-    imageAlt: "Two learners building a model with wooden craft sticks and small blocks",
-  },
-  {
-    slug: "science",
-    name: "Science Experiments",
-    category: "Look a little closer",
-    summary:
-      "Observe, predict, experiment and make sense of the surprising things happening around us.",
-    image: scienceImg,
-    imagePosition: "center 55%",
-    imageAlt: "Learners working together with test tubes, colored liquids and a knee joint model",
-  },
-  {
-    slug: "technology",
-    name: "Technology & Innovation",
-    category: "Create what comes next",
-    summary:
-      "Explore coding ideas, robotics and digital creativity through approachable projects.",
-    image: technologyImg,
     imagePosition: "center 45%",
-    imageAlt: "Learners and an instructor building at a table beneath a screen showing a build guide",
+    imageAlt: "A balloon-powered car built by a learner",
+    details: { ...baseDetails },
   },
+  {
+    slug: "biomedical",
+    name: "Biomedical Engineering",
+    kind: "area",
+    tagline: "How the body moves, and how engineers help it.",
+    summary:
+      "Learners study how the human body moves, then design working models. In the hydraulic arm project, children explore how liquid pressure creates movement by designing and building working hydraulic arm models.",
+    activities: ["Hydraulic arm models using craft sticks and syringes", "Artificial leg and knee joint models", "Testing a design against a challenge"],
+    outcomes: ["Application of knowledge to real-world challenges", "Problem-solving", "Collaboration and teamwork"],
+    image: biomedImg,
+    imagePosition: "center 40%",
+    imageAlt: "Two learners building a hydraulic arm model with craft sticks and syringes",
+    details: { ...baseDetails },
+  },
+  {
+    slug: "robotics",
+    name: "Robotics & Technology",
+    kind: "area",
+    tagline: "Circuits, motors and the logic behind a machine.",
+    summary:
+      "Children build simple robots from batteries, circuits, switches, motors and mechanical parts, and learn why each part is needed.",
+    activities: ["Building electrical circuits", "Constructing simple robots", "Designing motorized creations"],
+    outcomes: ["Critical thinking", "Creativity and innovation", "Confidence and independence"],
+    details: { ...baseDetails },
+  },
+];
+
+export const otherPrograms: Program[] = [
   {
     slug: "custom-programs",
     name: "Customized STEM Programs",
-    category: "Made for your group",
-    summary:
-      "A collaborative starting point for schools, recreation departments and community partners.",
+    kind: "other",
+    tagline: "Made for your group.",
+    summary: "A starting point for schools, recreation departments and community partners who want a program shaped around their learners.",
+    activities: [],
+    outcomes: [],
     image: customImg,
     imagePosition: "center 58%",
     imageAlt: "An instructor and a group of learners gathered around a table",
+    details: { ...baseDetails },
   },
   {
     slug: "birthday-parties",
     name: "STEM Birthday Parties",
-    category: "A celebration with a spark",
-    summary:
-      "Bring friends together for a celebration centered on hands-on projects and discovery.",
+    kind: "other",
+    tagline: "A celebration built around discovery.",
+    summary: "Bring friends together for a party centered on a guided hands-on project.",
+    activities: [],
+    outcomes: [],
     image: birthdayImg,
     imagePosition: "center 28%",
     imageAlt: "Two smiling learners standing beside the leg model they built",
+    details: { ...baseDetails },
   },
+];
+
+export const programs: Program[] = [...programFormats, ...learningAreas, ...otherPrograms];
+
+/** Eight learning outcomes from the UzoMuta STEM curriculum. */
+export const learningOutcomes = [
+  { title: "Scientific curiosity and understanding", copy: "Asking why, and finding out." },
+  { title: "Critical thinking", copy: "Weighing evidence before deciding." },
+  { title: "Creativity and innovation", copy: "Finding new ways to solve a problem." },
+  { title: "Problem-solving", copy: "Breaking a challenge into testable steps." },
+  { title: "Collaboration and teamwork", copy: "Sharing ideas and dividing the work." },
+  { title: "Confidence and independence", copy: "Trusting their own thinking." },
+  { title: "Resilience and perseverance", copy: "Learning from a failed test and trying again." },
+  { title: "Application to real-world challenges", copy: "Using what they know outside the classroom." },
 ] as const;
+
+/** Home page "Upcoming Programs" section. Edit dates here when they are confirmed. */
+export const upcomingPrograms = programFormats.map((p) => ({
+  slug: p.slug,
+  name: p.name,
+  grades: p.details.grades,
+  status: p.details.open ? "Registration open" : "Coming soon",
+  when: p.details.dates || "Dates to be announced",
+  where: p.details.location || "Location to be announced",
+  open: p.details.open,
+  registrationUrl: p.details.registrationUrl,
+}));
 
 export const registrationPrograms = [
   "After school",
@@ -147,11 +263,12 @@ export const learningNotes = [
  * Only entries with a real `href` are displayed. To add a network, paste its
  * profile address into the matching `href` below.
  */
-export type SocialNetwork = "instagram" | "facebook" | "youtube" | "linkedin" | "x";
+export type SocialNetwork = "instagram" | "tiktok" | "facebook" | "youtube" | "linkedin" | "x";
 
 export const socialLinks: { network: SocialNetwork; label: string; href: string }[] = [
-  { network: "instagram", label: "Instagram", href: "https://www.instagram.com/uzomutastemprogram" },
-  { network: "facebook", label: "Facebook", href: "" },
+  { network: "instagram", label: "Instagram", href: "https://www.instagram.com/uzomutastemprogram/" },
+  { network: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@uzomutastemprogram" },
+  { network: "facebook", label: "Facebook", href: "https://www.facebook.com/share/19zPW6y7vQ/" },
   { network: "youtube", label: "YouTube", href: "" },
   { network: "linkedin", label: "LinkedIn", href: "" },
   { network: "x", label: "X", href: "" },
@@ -176,30 +293,30 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "My child absolutely loves the sessions at Uzo Muta STEM! I love how they make learning fun through practical experiments and activities. It's exciting to see my child come home talking about what they discovered and the things they built. It's truly a wonderful learning experience.",
+      "My child absolutely loves the sessions at UzoMuta STEM! I love how they make learning fun through practical experiments and activities. It's exciting to see my child come home talking about what they discovered and the things they built. It's truly a wonderful learning experience.",
     name: "Sarah Johnson",
-    role: "Uzo Muta STEM family",
+    role: "UzoMuta STEM Parent",
     published: true,
   },
   {
     quote:
-      "One thing I really appreciate about Uzo Muta STEM is how it encourages children to think for themselves. My child is becoming more curious, asking questions and showing more interest in how things work. I believe experiences like this help prepare children for the future.",
+      "One thing I really appreciate about UzoMuta STEM is how it encourages children to think for themselves. My child is becoming more curious, asking questions and showing more interest in how things work. I believe experiences like this help prepare children for the future.",
     name: "Michael Thompson",
-    role: "Uzo Muta STEM family",
+    role: "UzoMuta STEM Parent",
     published: true,
   },
   {
     quote:
-      "Uzo Muta STEM offers a refreshing approach to learning. Instead of just reading about science, children get to experiment, make observations and discover things firsthand. My child enjoys every opportunity to participate, and I love seeing that excitement for learning grow.",
+      "UzoMuta STEM offers a refreshing approach to learning. Instead of just reading about science, children get to experiment, make observations and discover things firsthand. My child enjoys every opportunity to participate, and I love seeing that excitement for learning grow.",
     name: "Emily Carter",
-    role: "Uzo Muta STEM family",
+    role: "UzoMuta STEM Parent",
     published: true,
   },
   {
     quote:
-      "I'm impressed by the creativity and thoughtfulness behind the Uzo Muta STEM program. The activities give children room to explore, make mistakes, try again and learn from the experience. It's a great way to develop curiosity, confidence and problem-solving skills.",
+      "I'm impressed by the creativity and thoughtfulness behind the UzoMuta STEM program. The activities give children room to explore, make mistakes, try again and learn from the experience. It's a great way to develop curiosity, confidence and problem-solving skills.",
     name: "David Williams",
-    role: "Uzo Muta STEM family",
+    role: "UzoMuta STEM Parent",
     published: true,
   },
 ];

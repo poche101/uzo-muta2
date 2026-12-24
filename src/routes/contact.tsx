@@ -8,10 +8,10 @@ import discoveryImage from "@/assets/session-bowl.jpg";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact Uzo Muta STEM" },
-      { name: "description", content: "Send Uzo Muta STEM a question about programs, school partnerships, community activities or a celebration." },
-      { property: "og:title", content: "Contact Uzo Muta STEM" },
-      { property: "og:description", content: "Get in touch with Uzo Muta STEM about hands-on learning experiences." },
+      { title: "Contact UzoMuta STEM" },
+      { name: "description", content: "Send UzoMuta STEM a question about programs, school partnerships, community activities or a celebration." },
+      { property: "og:title", content: "Contact UzoMuta STEM" },
+      { property: "og:description", content: "Get in touch with UzoMuta STEM about hands-on learning experiences." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -29,7 +29,7 @@ function ContactPage() {
             <div className="story-copy">
               <p className="section-eyebrow">We’d love to hear from you</p>
               <h2>Let’s start a conversation.</h2>
-              <p>Send a note with a little context and the Uzo Muta STEM team can follow up with you.</p>
+              <p>Send a note with a little context and the UzoMuta STEM team can follow up with you.</p>
               <div className="contact-list">
                 <a className="contact-email" href="mailto:admin@uzomuta.com"><Mail aria-hidden="true" /> <span>admin@uzomuta.com</span></a>
                 <SocialLinks className="contact-socials" />

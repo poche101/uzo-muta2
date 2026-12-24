@@ -7,9 +7,9 @@ import discoveryImage from "@/assets/fall-2025-2.jpg";
 export const Route = createFileRoute("/learning")({
   head: () => ({
     meta: [
-      { title: "Learning Notes | Uzo Muta STEM" },
+      { title: "Learning Notes | UzoMuta STEM" },
       { name: "description", content: "Short ideas for creative STEM learning, design thinking and experiments at home." },
-      { property: "og:title", content: "Learning Notes | Uzo Muta STEM" },
+      { property: "og:title", content: "Learning Notes | UzoMuta STEM" },
       { property: "og:description", content: "Explore simple ideas that make room for questions, experiments and discovery." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

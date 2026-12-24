@@ -6,7 +6,7 @@ import logoUrl from "@/assets/uzomuta-logo.png";
 import { getSession, loginAdmin } from "@/lib/admin.functions";
 
 export const Route = createFileRoute("/admin/login")({
-  head: () => ({ meta: [{ title: "Admin sign in | Uzo Muta STEM" }] }),
+  head: () => ({ meta: [{ title: "Admin sign in | UzoMuta STEM" }] }),
   beforeLoad: async () => {
     const session = await getSession();
     if (session.signedIn) throw redirect({ to: "/admin" });
@@ -42,7 +42,7 @@ function AdminLoginPage() {
   return (
     <main className="admin-login">
       <form className="admin-card" onSubmit={onSubmit}>
-        <img src={logoUrl} alt="Uzo Muta STEM" />
+        <img src={logoUrl} alt="UzoMuta STEM" />
         <h1>Admin</h1>
         <p>Sign in to read registrations and inquiries, and to publish a post.</p>
         <label>

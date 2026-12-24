@@ -59,7 +59,7 @@ export function Testimonials() {
           <h2 id="testimonials-title">What families say</h2>
           <span className="testimonials__rule" aria-hidden="true" />
           <p className="testimonials__intro">
-            Parents share what learning with Uzo Muta STEM looks like from their side of the table.
+            Parents share what learning with UzoMuta STEM looks like from their side of the table.
           </p>
         </header>
 

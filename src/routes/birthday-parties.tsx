@@ -7,9 +7,9 @@ import roboticsImage from "@/assets/fall-2026-2.jpg";
 export const Route = createFileRoute("/birthday-parties")({
   head: () => ({
     meta: [
-      { title: "STEM Birthday Parties | Uzo Muta STEM" },
+      { title: "STEM Birthday Parties | UzoMuta STEM" },
       { name: "description", content: "Plan a hands-on STEM birthday celebration with a custom inquiry for preferred dates, age, group size and activity ideas." },
-      { property: "og:title", content: "STEM Birthday Parties | Uzo Muta STEM" },
+      { property: "og:title", content: "STEM Birthday Parties | UzoMuta STEM" },
       { property: "og:description", content: "Share your celebration ideas and ask about a STEM birthday experience." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

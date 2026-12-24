@@ -7,9 +7,9 @@ import discoveryImage from "@/assets/session-bowl.jpg";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About Uzo Muta STEM | Learn It. Build It. Understand It." },
-      { name: "description", content: "Uzo Muta STEM is a hands-on STEAM program for children in Grades K-5 that connects scientific knowledge to real-world problem solving through experiments, robotics, engineering and project-based missions." },
-      { property: "og:title", content: "About Uzo Muta STEM | Learn It. Build It. Understand It." },
+      { title: "About UzoMuta STEM | Learn It. Build It. Understand It." },
+      { name: "description", content: "UzoMuta STEM is a hands-on STEAM program for children in Grades K-5 that connects scientific knowledge to real-world problem solving through experiments, robotics, engineering and project-based missions." },
+      { property: "og:title", content: "About UzoMuta STEM | Learn It. Build It. Understand It." },
       { property: "og:description", content: "A hands-on, predominantly screen-free STEAM program where children learn what happens, how and why it happens, and how to apply it." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -60,13 +60,27 @@ function AboutPage() {
     <SiteLayout page="about">
       <div className="site-content">
         <PageIntro
-          eyebrow="About Uzo Muta STEM"
+          eyebrow="About UzoMuta STEM"
           title="Learn it. Build it. Understand it."
-          description="Uzo Muta STEM offers an innovative, hands-on STEAM learning experience that bridges the gap between scientific knowledge and real-world application. Our intentionally designed curriculum integrates science, technology, engineering, art and mathematics, encouraging children to understand not only what happens, but how and why it happens, and how they can apply that knowledge to solve problems."
+          description="UzoMuta STEM offers an innovative, hands-on STEAM learning experience that bridges the gap between scientific knowledge and real-world application. Our intentionally designed curriculum integrates science, technology, engineering, art and mathematics, encouraging children to understand not only what happens, but how and why it happens, and how they can apply that knowledge to solve problems."
         >
           <ActionLink to="/programs">Explore programs</ActionLink>
         </PageIntro>
       </div>
+
+      <section className="section-block section-block--compact">
+        <div className="site-content story-layout">
+          <div className="story-copy">
+            <p className="section-eyebrow">Why UzoMuta STEM</p>
+            <h2>The name is the mission.</h2>
+            <p>UzoMuta means “Path to Learn.” The program was created so children have a clear path from curiosity to understanding: not only seeing that something happens, but knowing how and why.</p>
+            {/* TODO(client): replace with the founder's own story, credentials and reason for founding. */}
+            <p><strong>Mission.</strong> Bridge the gap between scientific knowledge and real-world application through hands-on STEAM learning.</p>
+            <p><strong>Vision.</strong> Children who are not just consumers of science and technology, but knowledgeable, curious and creative contributors to the world around them.</p>
+            <p><strong>Our instructors.</strong> Sessions are designed and led with professional scientific and engineering experience, so children learn the way practitioners actually work.</p>
+          </div>
+        </div>
+      </section>
 
       <section className="section-block about-stem">
         <div className="site-content">
@@ -88,7 +102,7 @@ function AboutPage() {
           <SectionHeading
             eyebrow="Who we teach"
             title="A learning path for every stage."
-            description="Uzo Muta means “Path to Learn.” Our programs grow with children, from first experiments to multi-week engineering missions."
+            description="UzoMuta means “Path to Learn.” Our programs grow with children, from first experiments to multi-week engineering missions."
           />
 
           <div className="about-tracks">
@@ -135,7 +149,7 @@ function AboutPage() {
                 <span className="track-card__badge">3-5</span>
                 <div>
                   <h3>Grades 3-5</h3>
-                  <p className="track-card__sub">Multidisciplinary, Project-Based Learning</p>
+                  <p className="track-card__sub">Immersive, Project-Based STEAM Learning</p>
                 </div>
               </div>
 
@@ -185,9 +199,9 @@ function AboutPage() {
       <section className="section-block forest-band about-difference-band">
         <div className="site-content">
           <SectionHeading
-            eyebrow="The Uzo Muta difference"
+            eyebrow="The UzoMuta difference"
             title="Understanding, not just activities."
-            description="What distinguishes Uzo Muta STEM is the intentional connection between scientific understanding, practical application and independent thinking. Our curriculum is not simply a collection of experiments, robotics kits or predetermined building projects. Each activity has specific learning objectives that encourage children to investigate, question, reason, create and innovate."
+            description="What distinguishes UzoMuta STEM is the intentional connection between scientific understanding, practical application and independent thinking. Our curriculum is not simply a collection of experiments, robotics kits or predetermined building projects. Each activity has specific learning objectives that encourage children to investigate, question, reason, create and innovate."
           />
           <div className="about-difference">
             <div>

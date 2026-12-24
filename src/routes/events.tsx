@@ -9,10 +9,10 @@ import sessionPhoto from "@/assets/fall-2026-2.jpg";
 export const Route = createFileRoute("/events")({
   head: () => ({
     meta: [
-      { title: "Events & Activities | Uzo Muta STEM" },
-      { name: "description", content: "Ask about upcoming STEM camps, workshops and special activities from Uzo Muta STEM." },
-      { property: "og:title", content: "Events & Activities | Uzo Muta STEM" },
-      { property: "og:description", content: "Connect with Uzo Muta STEM for details about upcoming learning activities." },
+      { title: "Events & Activities | UzoMuta STEM" },
+      { name: "description", content: "Ask about upcoming STEM camps, workshops and special activities from UzoMuta STEM." },
+      { property: "og:title", content: "Events & Activities | UzoMuta STEM" },
+      { property: "og:description", content: "Connect with UzoMuta STEM for details about upcoming learning activities." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -24,18 +24,18 @@ function EventsPage() {
   return (
     <SiteLayout page="events">
       <div className="site-content">
-        <PageIntro eyebrow="Events & activities" title="Make a day of discovery." description="Camps, workshops and special events offer focused time to make, explore and solve together. Ask us what’s coming up for your group." image={{ src: sessionPhoto, alt: "Children working together at the 2026 Fall After School session" }}>
+        <PageIntro eyebrow="Events & activities" title="Events, camps and workshops." description="Focused sessions where children investigate one idea in depth and explain what they found. Ask us what is coming up for your group." image={{ src: sessionPhoto, alt: "Children working together at the 2026 Fall After School session" }}>
           <ActionLink to="/contact">Ask about upcoming dates</ActionLink>
         </PageIntro>
       </div>
       <section className="section-block forest-band">
         <div className="site-content">
-          <SectionHeading eyebrow="What your child will do" title="A session, step by step." description="Every session follows the same simple rhythm for learners ages 5-12, whether it is after school, over the summer or at a weekend event." />
+          <SectionHeading eyebrow="What your child will do" title="How a session works." description="Every session follows the same rhythm for learners ages 5-12, whether it is after school, over the summer or at a weekend event." />
           <div className="steps-grid steps-grid--four">
             <article><span className="steps-grid__number">01</span><h3>Ask</h3><p>Each session opens with a question or challenge learners can test for themselves.</p></article>
-            <article><span className="steps-grid__number">02</span><h3>Build</h3><p>Learners set up materials, such as cups, sticks, eggs and samples, and plan what to try.</p></article>
-            <article><span className="steps-grid__number">03</span><h3>Test</h3><p>They compare results, notice what changed and talk through why with their group.</p></article>
-            <article><span className="steps-grid__number">04</span><h3>Try again</h3><p>Learners adjust the idea and test it once more, so they learn from every attempt.</p></article>
+            <article><span className="steps-grid__number">02</span><h3>Build</h3><p>Learners choose materials and build a model or set up an experiment to answer it.</p></article>
+            <article><span className="steps-grid__number">03</span><h3>Understand</h3><p>They test, compare results and explain why it happened using the science behind it.</p></article>
+            <article><span className="steps-grid__number">04</span><h3>Improve</h3><p>Learners refine the design and apply what they learned to a new challenge.</p></article>
           </div>
         </div>
       </section>
@@ -43,7 +43,7 @@ function EventsPage() {
       <SummerShowcase />
       <section className="section-block section-block--compact">
         <div className="site-content">
-          <SectionHeading eyebrow="Recent and upcoming" title="A shared question can start anywhere." description="Each gallery is a photo record of a real session. Browse them to see the materials, the teamwork and the kind of afternoon your child can expect, then contact Uzo Muta STEM to ask about the next date." />
+          <SectionHeading eyebrow="Recent and upcoming" title="A shared question can start anywhere." description="Each gallery is a photo record of a real session. Browse them to see the materials, the teamwork and the kind of afternoon your child can expect, then contact UzoMuta STEM to ask about the next date." />
           <div className="event-list">
             {[
               { title: "2026 Fall After School", description: "Learners set up cups of water, tested wooden sticks, compared what happened, and talked through the result together.", to: "/gallery" as const, hash: "fall-2026", link: "See the gallery" },

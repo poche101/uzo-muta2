@@ -26,7 +26,7 @@ function StatusMessage({ state, kind }: { state: SubmitState; kind: "inquiry" | 
           <h3 className="font-display text-xl font-semibold">{kind === "inquiry" ? "Your note is with us." : "Your request is saved."}</h3>
           <p className="mt-2 text-sm leading-6 text-muted-foreground">
             {kind === "inquiry"
-              ? "Thank you for reaching out to Uzo Muta STEM."
+              ? "Thank you for reaching out to UzoMuta STEM."
               : "Thanks for your interest. This form does not collect payment."}
           </p>
         </div>

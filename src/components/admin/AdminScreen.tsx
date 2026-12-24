@@ -10,7 +10,7 @@ export function AdminNav() {
 
   return (
     <header className="admin-bar">
-      <Link to="/" className="admin-bar__logo" aria-label="Uzo Muta STEM home">
+      <Link to="/" className="admin-bar__logo" aria-label="UzoMuta STEM home">
         <img src={logoUrl} alt="" />
       </Link>
       <nav className="admin-bar__links" aria-label="Admin">

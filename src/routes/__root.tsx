@@ -82,10 +82,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-        { title: "Uzo Muta STEM | Hands-On STEM Learning" },
+        { title: "UzoMuta STEM | Hands-On STEM Learning" },
         { name: "description", content: "Hands-on STEM enrichment through projects, experiments and creative discovery." },
-        { name: "author", content: "Uzo Muta STEM" },
-        { property: "og:title", content: "Uzo Muta STEM | Hands-On STEM Learning" },
+        { name: "author", content: "UzoMuta STEM" },
+        { property: "og:title", content: "UzoMuta STEM | Hands-On STEM Learning" },
         { property: "og:description", content: "Hands-on STEM enrichment through projects, experiments and creative discovery." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

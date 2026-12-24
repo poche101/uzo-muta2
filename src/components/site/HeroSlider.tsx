@@ -22,8 +22,8 @@ type Slide = {
 
 const slides: Slide[] = [
   {
-    eyebrow: "A hands-on path to learn",
-    title: "Uzo Muta STEM",
+    eyebrow: "Learn It. Build It. Understand It.",
+    title: "UzoMuta STEM",
     dek: "Curiosity grows when young learners can ask, make, test and try again. Find a STEM experience that makes room for all of it.",
     image: heroImage,
     position: "62% 48%",
@@ -106,7 +106,7 @@ export function HeroSlider() {
     <section
       className="home-hero"
       aria-roledescription="carousel"
-      aria-label="Uzo Muta STEM highlights"
+      aria-label="UzoMuta STEM highlights"
       style={{ "--dir": direction } as CSSProperties}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -157,7 +157,7 @@ export function HeroSlider() {
                   </div>
                   {slide.note ? (
                     <p className="home-hero__note hero-reveal" style={{ "--i": 4 } as CSSProperties}>
-                      <strong>Uzo Muta</strong> means “Path to Learn.”
+                      <strong>UzoMuta STEM</strong>
                     </p>
                   ) : null}
                 </div>

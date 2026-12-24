@@ -25,6 +25,11 @@ const socialIcons: Record<SocialNetwork, ReactNode> = {
   facebook: <Facebook aria-hidden="true" />,
   youtube: <Youtube aria-hidden="true" />,
   linkedin: <Linkedin aria-hidden="true" />,
+  tiktok: (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19.6 6.7a5.6 5.6 0 0 1-3.4-1.9A5.6 5.6 0 0 1 14.8 1h-3.5v13.4a2.9 2.9 0 1 1-2-2.8V8a6.4 6.4 0 1 0 5.5 6.3V8.8a9 9 0 0 0 5.3 1.7z" />
+    </svg>
+  ),
   x: (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -117,7 +122,7 @@ export function SectionHeading({
   );
 }
 
-const loaderWord = "Path to Learn";
+const loaderWord = "UzoMuta STEM";
 
 export function SiteLoader() {
   const [phase, setPhase] = useState<"show" | "leave" | "gone">("show");
@@ -193,9 +198,9 @@ export function SiteLoader() {
             </span>
           ))}
         </p>
-        <p className="site-loader__brand" aria-hidden="true">Uzo Muta STEM</p>
+        <p className="site-loader__brand" aria-hidden="true">Learn It. Build It. Understand It.</p>
       </div>
-      <span className="sr-only">Loading Uzo Muta STEM</span>
+      <span className="sr-only">Loading UzoMuta STEM</span>
     </div>
   );
 }
@@ -207,9 +212,9 @@ export function SiteLayout({ page, children }: { page: SitePage; children: React
     <div className="site-shell">
       <header className="site-header">
         <div className="site-header__inner">
-          <Link className="site-logo" to="/" aria-label="Uzo Muta STEM home" onClick={() => setMenuOpen(false)}>
+          <Link className="site-logo" to="/" aria-label="UzoMuta STEM home" onClick={() => setMenuOpen(false)}>
             <span className="site-logo__image">
-              <img src={navLogoUrl} alt="Uzo Muta STEM" />
+              <img src={navLogoUrl} alt="UzoMuta STEM" />
             </span>
           </Link>
 
@@ -264,7 +269,7 @@ export function SiteLayout({ page, children }: { page: SitePage; children: React
       </header>
 
       <div className="site-announce">
-        <p>Hands-on STEM sessions for curious learners. <Link to="/register">Register</Link></p>
+        <p>Learn It. Build It. Understand It. <Link to="/register">Register</Link></p>
       </div>
 
       <main className="site-main">{children}</main>
@@ -272,12 +277,12 @@ export function SiteLayout({ page, children }: { page: SitePage; children: React
       <footer className="site-footer">
         <div className="site-footer__inner">
           <div className="site-footer__brand">
-            <Link className="site-logo" to="/" aria-label="Uzo Muta STEM home">
+            <Link className="site-logo" to="/" aria-label="UzoMuta STEM home">
               <span className="site-logo__image">
-                <img src={logoUrl} alt="Uzo Muta STEM" />
+                <img src={logoUrl} alt="UzoMuta STEM" />
               </span>
             </Link>
-            <p>Uzo Muta STEM: hands-on science, technology, engineering, and math for ages 5-12.</p>
+            <p>UzoMuta STEM: Learn It. Build It. Understand It. Hands-on STEAM learning that shows children the how and why, for ages 5-12.</p>
           </div>
           <div className="site-footer__column">
             <h2>Explore</h2>
@@ -307,8 +312,8 @@ export function SiteLayout({ page, children }: { page: SitePage; children: React
             </div>
           </div>
           <div className="site-footer__bottom">
-            <p>© {new Date().getFullYear()} Uzo Muta STEM</p>
-            <p>Curiosity, creativity and learning by doing.</p>
+            <p>© {new Date().getFullYear()} UzoMuta STEM</p>
+            <p>Curiosity, creativity and understanding through doing.</p>
           </div>
         </div>
       </footer>

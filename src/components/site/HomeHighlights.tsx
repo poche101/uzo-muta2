@@ -8,9 +8,9 @@ export function HomeHighlights() {
     <section className="home-highlights" aria-labelledby="home-highlights-title">
       <div className="site-content">
         <p className="home-highlights__eyebrow">See it in action</p>
-        <h2 id="home-highlights-title">Watch learners build, test and try again</h2>
+        <h2 id="home-highlights-title">Watch an idea go from design to test</h2>
         <p className="home-highlights__intro">
-          A few moments from 2025 Summer: craft sticks, syringes and a lot of teamwork.
+          From 2025 Summer biomedical engineering: children test a hydraulic arm and an artificial leg, then refine what they built.
         </p>
         <div className="home-highlights__grid">
           {summerVideos.map((video) => (

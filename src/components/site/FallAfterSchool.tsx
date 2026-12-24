@@ -22,7 +22,7 @@ const photos = [
   { src: p8, alt: "An instructor explaining an idea to learners at their tables" },
   { src: p5, alt: "Two groups of learners writing at tables across the room" },
   { src: p7, alt: "An instructor leading a discussion with learners seated around the room" },
-  { src: p10, alt: "Learners' drawings laid out on a table, including one that reads UZO MUTA" },
+  { src: p10, alt: "Learners' drawings laid out on a table, including one that reads UzoMuta" },
 ];
 
 export function FallAfterSchool() {
@@ -30,9 +30,9 @@ export function FallAfterSchool() {
     <SessionShowcase
       id="fall-2025-after-school"
       eyebrow="2025 Fall After School"
-      title="A season of hands-on learning"
-      intro="Photos and video from our Fall After School sessions: learners in lab coats building with balloons and paper, writing up what they noticed, and talking ideas through with their instructor."
-      videos={[{ src: video, poster, caption: "Watch a session in action" }]}
+      title="After-school investigations"
+      intro="Photos and video from Fall After School: learners in lab coats investigating static electricity with balloons, writing up what they noticed, and discussing why it happened with their instructor."
+      videos={[{ src: video, poster, caption: "A session in action: balloons, observations and discussion" }]}
       photos={photos}
     />
   );
