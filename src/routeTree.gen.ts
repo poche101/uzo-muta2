@@ -12,14 +12,25 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as AfterSchoolRouteImport } from './routes/after-school'
 import { Route as BirthdayPartiesRouteImport } from './routes/birthday-parties'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DesignChallengeRouteImport } from './routes/design-challenge'
 import { Route as EventsRouteImport } from './routes/events'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as LearningRouteImport } from './routes/learning'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProgramsRouteImport } from './routes/programs'
+import { Route as RefundsRouteImport } from './routes/refunds'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as RulesRouteImport } from './routes/rules'
+import { Route as ScheduleRouteImport } from './routes/schedule'
+import { Route as SchoolVacationRouteImport } from './routes/school-vacation'
+import { Route as SummerCampsRouteImport } from './routes/summer-camps'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as WaiverRouteImport } from './routes/waiver'
+import { Route as WeekendRouteImport } from './routes/weekend'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminInquiriesRouteImport } from './routes/admin.inquiries'
 import { Route as AdminLoginRouteImport } from './routes/admin.login'
@@ -42,6 +53,11 @@ const AdminRoute = AdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AfterSchoolRoute = AfterSchoolRouteImport.update({
+  id: '/after-school',
+  path: '/after-school',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BirthdayPartiesRoute = BirthdayPartiesRouteImport.update({
   id: '/birthday-parties',
   path: '/birthday-parties',
@@ -50,6 +66,11 @@ const BirthdayPartiesRoute = BirthdayPartiesRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignChallengeRoute = DesignChallengeRouteImport.update({
+  id: '/design-challenge',
+  path: '/design-challenge',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EventsRoute = EventsRouteImport.update({
@@ -72,14 +93,59 @@ const LearningRoute = LearningRouteImport.update({
   path: '/learning',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProgramsRoute = ProgramsRouteImport.update({
   id: '/programs',
   path: '/programs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RefundsRoute = RefundsRouteImport.update({
+  id: '/refunds',
+  path: '/refunds',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RulesRoute = RulesRouteImport.update({
+  id: '/rules',
+  path: '/rules',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScheduleRoute = ScheduleRouteImport.update({
+  id: '/schedule',
+  path: '/schedule',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SchoolVacationRoute = SchoolVacationRouteImport.update({
+  id: '/school-vacation',
+  path: '/school-vacation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SummerCampsRoute = SummerCampsRouteImport.update({
+  id: '/summer-camps',
+  path: '/summer-camps',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WaiverRoute = WaiverRouteImport.update({
+  id: '/waiver',
+  path: '/waiver',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WeekendRoute = WeekendRouteImport.update({
+  id: '/weekend',
+  path: '/weekend',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -117,14 +183,25 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
+  '/after-school': typeof AfterSchoolRoute
   '/birthday-parties': typeof BirthdayPartiesRoute
   '/contact': typeof ContactRoute
+  '/design-challenge': typeof DesignChallengeRoute
   '/events': typeof EventsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/learning': typeof LearningRoute
+  '/privacy': typeof PrivacyRoute
   '/programs': typeof ProgramsRoute
+  '/refunds': typeof RefundsRoute
   '/register': typeof RegisterRoute
+  '/rules': typeof RulesRoute
+  '/schedule': typeof ScheduleRoute
+  '/school-vacation': typeof SchoolVacationRoute
+  '/summer-camps': typeof SummerCampsRoute
+  '/terms': typeof TermsRoute
+  '/waiver': typeof WaiverRoute
+  '/weekend': typeof WeekendRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/posts': typeof AdminPostsRoute
@@ -135,14 +212,25 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/after-school': typeof AfterSchoolRoute
   '/birthday-parties': typeof BirthdayPartiesRoute
   '/contact': typeof ContactRoute
+  '/design-challenge': typeof DesignChallengeRoute
   '/events': typeof EventsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/learning': typeof LearningRoute
+  '/privacy': typeof PrivacyRoute
   '/programs': typeof ProgramsRoute
+  '/refunds': typeof RefundsRoute
   '/register': typeof RegisterRoute
+  '/rules': typeof RulesRoute
+  '/schedule': typeof ScheduleRoute
+  '/school-vacation': typeof SchoolVacationRoute
+  '/summer-camps': typeof SummerCampsRoute
+  '/terms': typeof TermsRoute
+  '/waiver': typeof WaiverRoute
+  '/weekend': typeof WeekendRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/posts': typeof AdminPostsRoute
@@ -155,14 +243,25 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/admin': typeof AdminRouteWithChildren
+  '/after-school': typeof AfterSchoolRoute
   '/birthday-parties': typeof BirthdayPartiesRoute
   '/contact': typeof ContactRoute
+  '/design-challenge': typeof DesignChallengeRoute
   '/events': typeof EventsRoute
   '/faq': typeof FaqRoute
   '/gallery': typeof GalleryRoute
   '/learning': typeof LearningRoute
+  '/privacy': typeof PrivacyRoute
   '/programs': typeof ProgramsRoute
+  '/refunds': typeof RefundsRoute
   '/register': typeof RegisterRoute
+  '/rules': typeof RulesRoute
+  '/schedule': typeof ScheduleRoute
+  '/school-vacation': typeof SchoolVacationRoute
+  '/summer-camps': typeof SummerCampsRoute
+  '/terms': typeof TermsRoute
+  '/waiver': typeof WaiverRoute
+  '/weekend': typeof WeekendRoute
   '/admin/inquiries': typeof AdminInquiriesRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/posts': typeof AdminPostsRoute
@@ -176,14 +275,25 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/after-school'
     | '/birthday-parties'
     | '/contact'
+    | '/design-challenge'
     | '/events'
     | '/faq'
     | '/gallery'
     | '/learning'
+    | '/privacy'
     | '/programs'
+    | '/refunds'
     | '/register'
+    | '/rules'
+    | '/schedule'
+    | '/school-vacation'
+    | '/summer-camps'
+    | '/terms'
+    | '/waiver'
+    | '/weekend'
     | '/admin/inquiries'
     | '/admin/login'
     | '/admin/posts'
@@ -194,14 +304,25 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/about'
+    | '/after-school'
     | '/birthday-parties'
     | '/contact'
+    | '/design-challenge'
     | '/events'
     | '/faq'
     | '/gallery'
     | '/learning'
+    | '/privacy'
     | '/programs'
+    | '/refunds'
     | '/register'
+    | '/rules'
+    | '/schedule'
+    | '/school-vacation'
+    | '/summer-camps'
+    | '/terms'
+    | '/waiver'
+    | '/weekend'
     | '/admin/inquiries'
     | '/admin/login'
     | '/admin/posts'
@@ -213,14 +334,25 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/admin'
+    | '/after-school'
     | '/birthday-parties'
     | '/contact'
+    | '/design-challenge'
     | '/events'
     | '/faq'
     | '/gallery'
     | '/learning'
+    | '/privacy'
     | '/programs'
+    | '/refunds'
     | '/register'
+    | '/rules'
+    | '/schedule'
+    | '/school-vacation'
+    | '/summer-camps'
+    | '/terms'
+    | '/waiver'
+    | '/weekend'
     | '/admin/inquiries'
     | '/admin/login'
     | '/admin/posts'
@@ -233,14 +365,25 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
   AdminRoute: typeof AdminRouteWithChildren
+  AfterSchoolRoute: typeof AfterSchoolRoute
   BirthdayPartiesRoute: typeof BirthdayPartiesRoute
   ContactRoute: typeof ContactRoute
+  DesignChallengeRoute: typeof DesignChallengeRoute
   EventsRoute: typeof EventsRoute
   FaqRoute: typeof FaqRoute
   GalleryRoute: typeof GalleryRoute
   LearningRoute: typeof LearningRoute
+  PrivacyRoute: typeof PrivacyRoute
   ProgramsRoute: typeof ProgramsRoute
+  RefundsRoute: typeof RefundsRoute
   RegisterRoute: typeof RegisterRoute
+  RulesRoute: typeof RulesRoute
+  ScheduleRoute: typeof ScheduleRoute
+  SchoolVacationRoute: typeof SchoolVacationRoute
+  SummerCampsRoute: typeof SummerCampsRoute
+  TermsRoute: typeof TermsRoute
+  WaiverRoute: typeof WaiverRoute
+  WeekendRoute: typeof WeekendRoute
   MediaNameRoute: typeof MediaNameRoute
 }
 
@@ -267,6 +410,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/after-school': {
+      id: '/after-school'
+      path: '/after-school'
+      fullPath: '/after-school'
+      preLoaderRoute: typeof AfterSchoolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/birthday-parties': {
       id: '/birthday-parties'
       path: '/birthday-parties'
@@ -279,6 +429,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/design-challenge': {
+      id: '/design-challenge'
+      path: '/design-challenge'
+      fullPath: '/design-challenge'
+      preLoaderRoute: typeof DesignChallengeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/events': {
@@ -309,6 +466,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearningRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/programs': {
       id: '/programs'
       path: '/programs'
@@ -316,11 +480,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProgramsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/refunds': {
+      id: '/refunds'
+      path: '/refunds'
+      fullPath: '/refunds'
+      preLoaderRoute: typeof RefundsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/register': {
       id: '/register'
       path: '/register'
       fullPath: '/register'
       preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rules': {
+      id: '/rules'
+      path: '/rules'
+      fullPath: '/rules'
+      preLoaderRoute: typeof RulesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/schedule': {
+      id: '/schedule'
+      path: '/schedule'
+      fullPath: '/schedule'
+      preLoaderRoute: typeof ScheduleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/school-vacation': {
+      id: '/school-vacation'
+      path: '/school-vacation'
+      fullPath: '/school-vacation'
+      preLoaderRoute: typeof SchoolVacationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/summer-camps': {
+      id: '/summer-camps'
+      path: '/summer-camps'
+      fullPath: '/summer-camps'
+      preLoaderRoute: typeof SummerCampsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/waiver': {
+      id: '/waiver'
+      path: '/waiver'
+      fullPath: '/waiver'
+      preLoaderRoute: typeof WaiverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/weekend': {
+      id: '/weekend'
+      path: '/weekend'
+      fullPath: '/weekend'
+      preLoaderRoute: typeof WeekendRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -390,14 +610,25 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   AdminRoute: AdminRouteWithChildren,
+  AfterSchoolRoute: AfterSchoolRoute,
   BirthdayPartiesRoute: BirthdayPartiesRoute,
   ContactRoute: ContactRoute,
+  DesignChallengeRoute: DesignChallengeRoute,
   EventsRoute: EventsRoute,
   FaqRoute: FaqRoute,
   GalleryRoute: GalleryRoute,
   LearningRoute: LearningRoute,
+  PrivacyRoute: PrivacyRoute,
   ProgramsRoute: ProgramsRoute,
+  RefundsRoute: RefundsRoute,
   RegisterRoute: RegisterRoute,
+  RulesRoute: RulesRoute,
+  ScheduleRoute: ScheduleRoute,
+  SchoolVacationRoute: SchoolVacationRoute,
+  SummerCampsRoute: SummerCampsRoute,
+  TermsRoute: TermsRoute,
+  WaiverRoute: WaiverRoute,
+  WeekendRoute: WeekendRoute,
   MediaNameRoute: MediaNameRoute,
 }
 export const routeTree = rootRouteImport

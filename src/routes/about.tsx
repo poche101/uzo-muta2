@@ -61,7 +61,7 @@ function AboutPage() {
       <div className="site-content">
         <PageIntro
           eyebrow="About UzoMuta STEM"
-          title="Learn it. Build it. Understand it."
+          title="Learn It. Build It. Understand It."
           description="UzoMuta STEM offers an innovative, hands-on STEAM learning experience that bridges the gap between scientific knowledge and real-world application. Our intentionally designed curriculum integrates science, technology, engineering, art and mathematics, encouraging children to understand not only what happens, but how and why it happens, and how they can apply that knowledge to solve problems."
         >
           <ActionLink to="/programs">Explore programs</ActionLink>

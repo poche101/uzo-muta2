@@ -212,10 +212,12 @@ export const upcomingPrograms = programFormats.map((p) => ({
 }));
 
 export const registrationPrograms = [
-  "After school",
-  "Summer",
-  "Feb/April break",
-  "Weekend events",
+  "After-School",
+  "Weekend",
+  "Summer Camps",
+  "School Vacation Programs",
+  "Design Challenge",
+  "Birthday Party",
   "Other",
 ] as const;
 

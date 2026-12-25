@@ -4,9 +4,16 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { Testimonials } from "@/components/site/Testimonials";
 import { HomeHighlights } from "@/components/site/HomeHighlights";
-import { AmpText, RegisterButton } from "@/components/site/program-parts";
+import { AmpText } from "@/components/site/program-parts";
+import { InterestCta, RegisterCta } from "@/components/site/RegisterCta";
+import { CurriculumTracks } from "@/components/site/CurriculumTracks";
+import { categories, locationLabel, offerings } from "@/lib/programs-data";
 import "@/components/site/program-parts.css";
-import { learningAreas, learningOutcomes, programFormats, upcomingPrograms } from "@/lib/site-data";
+import { learningAreas, learningOutcomes } from "@/lib/site-data";
+import f26 from "@/assets/fall-2026-2.jpg";
+import trio from "@/assets/lab-coats-trio.jpg";
+import s01 from "@/assets/summer-2025-s25-01.jpg";
+import s12 from "@/assets/summer-2025-s25-12.jpg";
 import heroVideo from "@/assets/hero-montage.mp4";
 import heroPoster from "@/assets/hero-montage-poster.jpg";
 import doorPhoto from "@/assets/lab-coats-door.jpg";
@@ -70,8 +77,8 @@ function HomePage() {
           <h1>Learn It. Build It. Understand It.</h1>
           <p>Hands-on STEAM learning for children in Grades K-5. Children discover what happens, how and why it happens, and how to use that knowledge to solve real problems.</p>
           <div className="hub-hero__actions">
-            <a className="hub-btn" href="#upcoming">Upcoming programs</a>
-            <Link className="hub-btn hub-btn--ghost" to="/programs">See all programs</Link>
+            <Link className="register-cta register-cta--big" to="/schedule">Find a Program and Register</Link>
+            <a className="hub-btn hub-btn--ghost" href="#upcoming">Upcoming programs</a>
           </div>
         </div>
       </section>
@@ -80,19 +87,19 @@ function HomePage() {
         <div className="site-content">
           <h2 id="upcoming-title">Upcoming Programs</h2>
           <p className="upcoming__intro">
-            Registration details are posted here as soon as they are confirmed. Until then, join the interest list and we will contact you first.
+            Choose a category to see programs by town. Programs that are not open yet have an interest list, so you hear first.
           </p>
           <div className="upcoming__grid">
-            {upcomingPrograms.map((item) => {
-              const program = programFormats.find((p) => p.slug === item.slug)!;
+            {categories.map((c) => {
+              const next = offerings.find((o) => o.category === c.slug);
               return (
-                <article className="upcoming__card" key={item.slug}>
-                  <span className="upcoming__badge">{item.status}</span>
-                  <h3><AmpText text={item.name} /></h3>
-                  <p><strong>{item.grades}</strong></p>
-                  <p>{item.when}</p>
-                  <p>{item.where}</p>
-                  <RegisterButton program={program} />
+                <article className="upcoming__card" key={c.slug}>
+                  <span className="upcoming__badge">{next ? "Registration open" : "Coming soon"}</span>
+                  <h3><AmpText text={c.label} /></h3>
+                  <p><strong>{next ? next.title : "Dates to be announced"}</strong></p>
+                  <p>{next ? `${locationLabel(next.location)}, ${next.season}` : "Bedford, Burlington, Lexington and Woburn"}</p>
+                  {next ? <RegisterCta offering={next} /> : <InterestCta category={c.slug} />}
+                  <Link className="text-link" to={c.path}>See all locations</Link>
                 </article>
               );
             })}
@@ -102,18 +109,22 @@ function HomePage() {
 
       <section className="hub-programs" id="programs">
         <div className="site-content">
-          <h2>Three ways to learn with us</h2>
+          <h2>Programs for every schedule</h2>
           <p className="formats-areas__lead">
-            After-school sessions, summer camps and workshops are the formats you choose from. Inside every one of them, children explore the same learning areas below.
+            Choose the format that fits your family. Inside every one of them, children explore the same learning areas below.
           </p>
-          <div className="hub-program-grid">
-            {programFormats.map((program) => (
-              <article className="hub-program-card" key={program.slug}>
-                <img src={program.image} alt={program.imageAlt} style={{ objectPosition: program.imagePosition }} loading="lazy" />
-                <h3><AmpText text={program.name} /></h3>
-                <p className="hub-program-card__line">{program.tagline}</p>
-                <p>{program.summary}</p>
-                <RegisterButton program={program} />
+          <div className="hub-program-grid hub-program-grid--four">
+            {[
+              { c: categories[0]!, img: f26, alt: "Children working with cups of water and wooden sticks", pos: "center 18%", line: "Weekly sessions, one idea at a time." },
+              { c: categories[1]!, img: s01, alt: "An instructor holding up a sample while learners look", pos: "center 30%", line: "One focused project in a weekend." },
+              { c: categories[2]!, img: trio, alt: "Three children in lab coats and goggles", pos: "center 30%", line: "Multi-day missions with a real problem to solve." },
+              { c: categories[3]!, img: s12, alt: "Two learners building with craft sticks", pos: "center 55%", line: "Learn through the week off." },
+            ].map(({ c, img, alt, pos }) => (
+              <article className="hub-program-card" key={c.slug}>
+                <img src={img} alt={alt} style={{ objectPosition: pos }} loading="lazy" />
+                <h3><AmpText text={c.label} /></h3>
+                <p>{c.intro}</p>
+                <Link className="register-cta" to={c.path}>Choose a location</Link>
               </article>
             ))}
           </div>
@@ -134,10 +145,12 @@ function HomePage() {
             ))}
           </div>
           <p style={{ marginTop: "1.6rem" }}>
-            <Link className="hub-btn" to="/programs">Program details, dates and fees</Link>
+            <Link className="hub-btn" to="/schedule">See the full schedule</Link>
           </p>
         </div>
       </section>
+
+      <CurriculumTracks />
 
       <section className="hub-why">
         <div className="site-content">
@@ -187,10 +200,10 @@ function HomePage() {
         <div className="site-content hub-join__copy">
           <h2>Join the UzoMuta STEM community</h2>
           <p>
-            Join our interest list for the next program, plan a STEM birthday, or write to us with a question about a group or school visit.
+            Find a program near you, join an interest list, plan a STEM birthday, or write to us with a question.
           </p>
           <div className="hub-hero__actions">
-            <Link className="hub-btn" to="/register">Join Our Interest List</Link>
+            <Link className="register-cta register-cta--big" to="/schedule">Find a Program and Register</Link>
             <Link className="hub-btn hub-btn--ghost" to="/contact">Contact us</Link>
           </div>
         </div>

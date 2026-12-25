@@ -169,7 +169,7 @@ export function InquiryForm({ birthday = false }: { birthday?: boolean }) {
       <div className="form-consent">
         <Checkbox id={birthday ? "birthday-consent" : "inquiry-consent"} checked={consent} onCheckedChange={(checked) => setConsent(checked === true)} />
         <label htmlFor={birthday ? "birthday-consent" : "inquiry-consent"}>
-          I am the parent or guardian and agree to be contacted about this request.
+          I agree to be contacted by UzoMuta STEM regarding my inquiry.
         </label>
       </div>
       {formError ? <p className="form-error" role="alert">{formError}</p> : null}
@@ -183,7 +183,7 @@ export function InquiryForm({ birthday = false }: { birthday?: boolean }) {
   );
 }
 
-export function RegistrationForm() {
+export function RegistrationForm({ defaults }: { defaults?: { program: string | undefined; location: string | undefined; session: string | undefined } }) {
   const submitRegistration = useServerFn(createRegistration);
   const [state, setState] = useState<SubmitState>("idle");
   const [formError, setFormError] = useState("");
@@ -251,14 +251,14 @@ export function RegistrationForm() {
         </div>
         <div>
           <FieldLabel htmlFor="registration-program">Program of interest</FieldLabel>
-          <select id="registration-program" name="program" className="form-control" defaultValue="" required>
+          <select id="registration-program" name="program" className="form-control" defaultValue={defaults?.program ?? ""} required>
             <option value="" disabled>Select a program</option>
             {registrationPrograms.map((program) => <option key={program} value={program}>{program}</option>)}
           </select>
         </div>
         <div>
           <FieldLabel htmlFor="registration-location">Location</FieldLabel>
-          <Input id="registration-location" name="location" autoComplete="address-level2" required maxLength={160} placeholder="City or area" />
+          <Input id="registration-location" name="location" autoComplete="address-level2" required maxLength={160} placeholder="City or area" defaultValue={defaults?.location ?? ""} />
         </div>
         <div>
           <FieldLabel htmlFor="participant-name">Child’s first name</FieldLabel>
@@ -270,7 +270,7 @@ export function RegistrationForm() {
         </div>
         <div className="md:col-span-2">
           <FieldLabel htmlFor="preferred-session">Preferred date or session <span className="form-optional">Optional</span></FieldLabel>
-          <Input id="preferred-session" name="preferredSession" maxLength={160} placeholder="Share a preference, or leave this blank." />
+          <Input id="preferred-session" name="preferredSession" maxLength={160} placeholder="Share a preference, or leave this blank." defaultValue={defaults?.session ?? ""} />
         </div>
         <div className="md:col-span-2">
           <FieldLabel htmlFor="registration-notes">Anything else we should know? <span className="form-optional">Optional</span></FieldLabel>

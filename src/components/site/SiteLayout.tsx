@@ -1,22 +1,34 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight, CalendarDays, CircleHelp, ClipboardPen, Compass, Facebook, FlaskConical, Images, Instagram, Linkedin, Mail, Menu, PartyPopper, X, Youtube } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronDown, CircleHelp, ClipboardPen, Compass, Facebook, FlaskConical, Images, Instagram, Linkedin, Mail, Menu, PartyPopper, X, Youtube } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
 import { Button } from "@/components/ui/button";
 import logoUrl from "@/assets/uzomuta-logo.png";
 import navLogoUrl from "@/assets/uzomuta-logo-transparent.png";
 import { socialLinks, type SocialNetwork } from "@/lib/site-data";
+import { locations, winterBanner } from "@/lib/programs-data";
 
-export type SitePage = "home" | "about" | "programs" | "birthday" | "events" | "gallery" | "learning" | "contact" | "faq" | "register";
-export type SitePath = "/" | "/about" | "/programs" | "/birthday-parties" | "/events" | "/gallery" | "/learning" | "/contact" | "/faq" | "/register";
+export type SitePage =
+  | "home" | "about" | "programs" | "birthday" | "events" | "gallery" | "learning" | "contact" | "faq" | "register"
+  | "schedule" | "after-school" | "weekend" | "summer-camps" | "school-vacation" | "design-challenge" | "policies";
+export type SitePath =
+  | "/" | "/about" | "/programs" | "/birthday-parties" | "/events" | "/gallery" | "/learning" | "/contact" | "/faq" | "/register"
+  | "/schedule" | "/after-school" | "/weekend" | "/summer-camps" | "/school-vacation" | "/design-challenge"
+  | "/rules" | "/waiver" | "/privacy" | "/terms" | "/refunds";
 
-const navigation: { label: string; to: SitePath; page: SitePage }[] = [
-  { label: "About", to: "/about", page: "about" },
-  { label: "Programs", to: "/programs", page: "programs" },
-  { label: "Birthday parties", to: "/birthday-parties", page: "birthday" },
-  { label: "Events", to: "/events", page: "events" },
+type NavItem = { label: string; to: SitePath; page: SitePage; menu?: boolean };
+
+const navigation: NavItem[] = [
+  { label: "Home", to: "/", page: "home" },
+  { label: "Schedule", to: "/schedule", page: "schedule" },
+  { label: "After-School", to: "/after-school", page: "after-school", menu: true },
+  { label: "Weekend", to: "/weekend", page: "weekend", menu: true },
+  { label: "Summer Camps", to: "/summer-camps", page: "summer-camps", menu: true },
+  { label: "School Vacation Programs", to: "/school-vacation", page: "school-vacation", menu: true },
+  { label: "Design Challenge", to: "/design-challenge", page: "design-challenge" },
+  { label: "Birthday Parties", to: "/birthday-parties", page: "birthday" },
+  { label: "About Us", to: "/about", page: "about" },
   { label: "Gallery", to: "/gallery", page: "gallery" },
-  { label: "Learning", to: "/learning", page: "learning" },
   { label: "Contact", to: "/contact", page: "contact" },
 ];
 
@@ -221,20 +233,28 @@ export function SiteLayout({ page, children }: { page: SitePage; children: React
           <nav className="site-nav__desktop" aria-label="Primary navigation">
             <div className="site-nav__links">
               {navigation.map((item) => (
-                <Link
-                  key={item.to}
-                  className="site-nav__link"
-                  to={item.to}
-                  aria-current={page === item.page ? "page" : undefined}
-                >
-                  {item.label}
-                </Link>
+                <div className={`site-nav__item${item.menu ? " has-menu" : ""}`} key={item.to}>
+                  <Link className="site-nav__link" to={item.to} aria-current={page === item.page ? "page" : undefined}>
+                    {item.label}
+                    {item.menu ? <ChevronDown aria-hidden="true" /> : null}
+                  </Link>
+                  {item.menu ? (
+                    <ul className="site-nav__menu">
+                      <li><Link to={item.to}>All locations</Link></li>
+                      {locations.map((l) => (
+                        <li key={l.slug}>
+                          <Link to={item.to as "/after-school"} search={{ location: l.slug }}>{l.name}, {l.region}</Link>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </div>
               ))}
             </div>
           </nav>
 
           <Button className="site-header__cta" asChild size="sm">
-            <Link to="/register">Register <ArrowRight aria-hidden="true" /></Link>
+            <Link to="/schedule">Register Now <ArrowRight aria-hidden="true" /></Link>
           </Button>
 
           <Button
@@ -250,26 +270,40 @@ export function SiteLayout({ page, children }: { page: SitePage; children: React
           </Button>
         </div>
         <nav className="site-mobile-menu" data-open={menuOpen} aria-label="Mobile navigation">
-          {navigation.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              aria-current={page === item.page ? "page" : undefined}
-              onClick={() => setMenuOpen(false)}
-            >
-              {item.label}
-            </Link>
-          ))}
+          {navigation.map((item) =>
+            item.menu ? (
+              <details className="mnav-group" key={item.to}>
+                <summary>{item.label}</summary>
+                <Link to={item.to} onClick={() => setMenuOpen(false)}>All locations</Link>
+                {locations.map((l) => (
+                  <Link key={l.slug} to={item.to as "/after-school"} search={{ location: l.slug }} onClick={() => setMenuOpen(false)}>
+                    {l.name}, {l.region}
+                  </Link>
+                ))}
+              </details>
+            ) : (
+              <Link key={item.to} to={item.to} aria-current={page === item.page ? "page" : undefined} onClick={() => setMenuOpen(false)}>
+                {item.label}
+              </Link>
+            ),
+          )}
           <div className="site-mobile-menu__cta">
             <Button asChild className="w-full">
-              <Link to="/register" onClick={() => setMenuOpen(false)}>Register <ArrowRight aria-hidden="true" /></Link>
+              <Link to="/schedule" onClick={() => setMenuOpen(false)}>Register Now <ArrowRight aria-hidden="true" /></Link>
             </Button>
           </div>
         </nav>
       </header>
 
       <div className="site-announce">
-        <p>Learn It. Build It. Understand It. <Link to="/register">Register</Link></p>
+        {winterBanner.show ? (
+          <p>
+            {winterBanner.text}{" "}
+            <a href={winterBanner.url} target="_blank" rel="noreferrer">{winterBanner.linkLabel}</a>
+          </p>
+        ) : (
+          <p>Learn It. Build It. Understand It. <Link to="/schedule">See the schedule</Link></p>
+        )}
       </div>
 
       <main className="site-main">{children}</main>
@@ -288,15 +322,15 @@ export function SiteLayout({ page, children }: { page: SitePage; children: React
             <h2>Explore</h2>
             <ul>
               <li><Link to="/about"><Compass aria-hidden="true" /> About us</Link></li>
-              <li><Link to="/programs"><FlaskConical aria-hidden="true" /> Programs</Link></li>
-              <li><Link to="/events"><CalendarDays aria-hidden="true" /> Events & activities</Link></li>
+              <li><Link to="/programs"><FlaskConical aria-hidden="true" /> What children explore</Link></li>
+              <li><Link to="/events"><CalendarDays aria-hidden="true" /> Events</Link></li>
               <li><Link to="/gallery"><Images aria-hidden="true" /> Gallery</Link></li>
             </ul>
           </div>
           <div className="site-footer__column">
             <h2>Get started</h2>
             <ul>
-              <li><Link to="/register"><ClipboardPen aria-hidden="true" /> Registration</Link></li>
+              <li><Link to="/schedule"><ClipboardPen aria-hidden="true" /> Schedule and registration</Link></li>
               <li><Link to="/birthday-parties"><PartyPopper aria-hidden="true" /> Birthday parties</Link></li>
               <li><Link to="/faq"><CircleHelp aria-hidden="true" /> FAQs</Link></li>
               <li><Link to="/contact"><Mail aria-hidden="true" /> Contact</Link></li>
@@ -311,6 +345,13 @@ export function SiteLayout({ page, children }: { page: SitePage; children: React
               <SocialLinks className="site-footer__social-links" iconOnly />
             </div>
           </div>
+          <nav className="site-footer__policies" aria-label="Policies">
+            <Link to="/rules">Rules and Regulations</Link>
+            <Link to="/waiver">Release and Waiver</Link>
+            <Link to="/privacy">Privacy Policy</Link>
+            <Link to="/terms">Terms and Conditions</Link>
+            <Link to="/refunds">Cancellation and Refund Policy</Link>
+          </nav>
           <div className="site-footer__bottom">
             <p>© {new Date().getFullYear()} UzoMuta STEM</p>
             <p>Curiosity, creativity and understanding through doing.</p>

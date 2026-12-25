@@ -3255,3 +3255,230 @@ video {
   aspect-ratio: 3 / 4;
   object-position: center 35%;
 }
+
+/* ===== Navigation v2: 11 items, location dropdowns, compact mobile header ===== */
+html {
+  scroll-padding-top: 5.5rem;
+}
+
+.site-header__inner {
+  width: min(100% - 2rem, 92rem);
+  min-height: 4.6rem;
+  gap: 1rem;
+}
+
+.site-logo__image {
+  width: 9.5rem;
+}
+
+.site-nav__links {
+  gap: 0.15rem;
+}
+
+.site-nav__item {
+  position: relative;
+}
+
+.site-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.5rem 0.4rem;
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.site-nav__link::after {
+  right: 0.4rem;
+  left: 0.4rem;
+}
+
+.site-header__cta {
+  display: none;
+}
+
+.site-nav__link svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.site-nav__menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 50;
+  display: none;
+  min-width: 13rem;
+  margin: 0;
+  padding: 0.4rem;
+  list-style: none;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 18px 30px -18px rgb(0 0 0 / 45%);
+}
+
+.site-nav__item.has-menu:hover .site-nav__menu,
+.site-nav__item.has-menu:focus-within .site-nav__menu {
+  display: block;
+}
+
+.site-nav__menu a {
+  display: block;
+  padding: 0.55rem 0.8rem;
+  border-radius: 8px;
+  color: var(--brand-forest);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav__menu a:hover,
+.site-nav__menu a:focus-visible {
+  background: var(--brand-soft);
+}
+
+.site-header__cta {
+  background: var(--brand-gold);
+  color: #1d2b1f;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.mnav-group summary {
+  padding: 0.7rem 0.25rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--foreground);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mnav-group a {
+  padding-left: 1.2rem !important;
+  font-weight: 500 !important;
+}
+
+.site-footer__policies {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 0.4rem 1.4rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgb(255 255 255 / 20%);
+}
+
+.site-footer__policies a {
+  color: #fff;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.site-announce a {
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: var(--brand-gold);
+  color: #1d2b1f;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* Switch to the hamburger menu below 75rem, because there are 11 links. */
+@media (max-width: 84rem) {
+  .site-nav__desktop,
+  .site-header__cta {
+    display: none;
+  }
+
+  .site-mobile-trigger {
+    display: inline-flex;
+  }
+
+  .site-mobile-menu[data-open="true"] {
+    display: grid;
+    gap: 0.1rem;
+    max-height: calc(100vh - 5rem);
+    padding: 0.5rem 1rem 1rem;
+    overflow-y: auto;
+    border-top: 1px solid var(--border);
+    background: #f2f0e4;
+  }
+
+  .site-mobile-menu a {
+    display: block;
+    padding: 0.7rem 0.25rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--foreground);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .site-mobile-menu .site-mobile-menu__cta {
+    margin-top: 0.75rem;
+    padding: 0;
+    border-bottom: 0;
+  }
+}
+
+/* Mobile: shorter header, smaller headings, tighter spacing */
+@media (max-width: 54rem) {
+  .site-header__inner {
+    min-height: 3.4rem;
+  }
+
+  .site-logo__image {
+    width: 7.6rem;
+  }
+
+  .site-announce p {
+    padding: 0.45rem 0;
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+
+  html {
+    scroll-padding-top: 4.5rem;
+  }
+
+  .hub-programs,
+  .hub-space,
+  .hub-why,
+  .upcoming,
+  .tracks {
+    padding-block: 2.4rem;
+  }
+
+  .hub-programs h2,
+  .hub-space h2,
+  .upcoming h2,
+  .tracks h2,
+  .page-hero h1,
+  .section-heading h2 {
+    font-size: clamp(1.5rem, 6.5vw, 1.9rem);
+    line-height: 1.15;
+  }
+
+  .hub-hero h1 {
+    font-size: clamp(1.9rem, 8.5vw, 2.5rem);
+  }
+
+  .hub-hero,
+  .hub-join {
+    min-height: 26rem;
+  }
+
+  .section-block {
+    padding-block: 2.2rem;
+  }
+
+  .hub-program-card h3,
+  .upcoming__card h3 {
+    font-size: 1.2rem;
+  }
+
+  .page-hero {
+    padding-top: 1.4rem;
+  }
+}

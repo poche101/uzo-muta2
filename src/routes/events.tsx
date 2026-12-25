@@ -25,7 +25,7 @@ function EventsPage() {
     <SiteLayout page="events">
       <div className="site-content">
         <PageIntro eyebrow="Events & activities" title="Events, camps and workshops." description="Focused sessions where children investigate one idea in depth and explain what they found. Ask us what is coming up for your group." image={{ src: sessionPhoto, alt: "Children working together at the 2026 Fall After School session" }}>
-          <ActionLink to="/contact">Ask about upcoming dates</ActionLink>
+          <ActionLink to="/schedule">See the schedule</ActionLink>
         </PageIntro>
       </div>
       <section className="section-block forest-band">
@@ -46,12 +46,12 @@ function EventsPage() {
           <SectionHeading eyebrow="Recent and upcoming" title="A shared question can start anywhere." description="Each gallery is a photo record of a real session. Browse them to see the materials, the teamwork and the kind of afternoon your child can expect, then contact UzoMuta STEM to ask about the next date." />
           <div className="event-list">
             {[
-              { title: "2026 Fall After School", description: "Learners set up cups of water, tested wooden sticks, compared what happened, and talked through the result together.", to: "/gallery" as const, hash: "fall-2026", link: "See the gallery" },
-              { title: "2025 Fall After School", description: "Learners listened for the next step, tested whether an egg would stay in water, and watched a careful pour at the table.", to: "/gallery" as const, hash: "fall-2025", link: "See the gallery" },
-              { title: "2025 Summer", description: "Learners built models from craft sticks and tubing, tested them with syringes, worked through math on the whiteboard, and compared colored liquids in test tubes.", to: "/gallery" as const, hash: "summer-2025", link: "See the gallery" },
-              { title: "STEM workshops", description: "Project-based sessions built around a theme, question or shared interest.", to: "/contact" as const, hash: undefined, link: "Ask us" },
-              { title: "Seasonal camps", description: "A chance to explore creative challenges and experiments together.", to: "/contact" as const, hash: undefined, link: "Ask us" },
-              { title: "Special events", description: "Focused learning experiences for schools, families and community groups.", to: "/contact" as const, hash: undefined, link: "Ask us" },
+              { title: "2026 Fall After School", description: "Learners set up cups of water, tested wooden sticks, compared what happened, and talked through the result together.", to: "/gallery" as const, hash: "after-school", link: "See the gallery" },
+              { title: "2025 Fall After School", description: "Learners listened for the next step, tested whether an egg would stay in water, and watched a careful pour at the table.", to: "/gallery" as const, hash: "after-school", link: "See the gallery" },
+              { title: "2025 Summer", description: "Learners built models from craft sticks and tubing, tested them with syringes, worked through math on the whiteboard, and compared colored liquids in test tubes.", to: "/gallery" as const, hash: "biomedical", link: "See the gallery" },
+              { title: "Weekend workshops", description: "Project-based sessions built around a theme, question or shared interest.", to: "/weekend" as const, hash: undefined, link: "See locations" },
+              { title: "Summer camps and school vacation programs", description: "Multi-day programs built around a real-world project.", to: "/summer-camps" as const, hash: undefined, link: "See locations" },
+              { title: "Design Challenges", description: "Real-world scientific and engineering challenges for children to design, test and improve.", to: "/design-challenge" as const, hash: undefined, link: "See Design Challenges" },
             ].map((event) => (
               <article className="event-list__item" key={event.title}>
                 <span className="event-list__mark"><CalendarDays aria-hidden="true" /></span>
