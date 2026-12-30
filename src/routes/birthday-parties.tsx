@@ -5,7 +5,9 @@ import { InquiryForm } from "@/components/site/LeadForms";
 import { PageIntro, SectionHeading, SiteLayout } from "@/components/site/SiteLayout";
 import doorPhoto from "@/assets/lab-coats-door.jpg";
 import pixelPhoto from "@/assets/lab-pixel-art.jpg";
-import balloonCar from "@/assets/eng-balloon-car.jpg";
+import { Slides } from "@/components/site/Slides";
+import "@/components/site/slides.css";
+import { scribbleBotSlides } from "@/lib/site-data";
 import legPhoto from "@/assets/summer-2025-s25-04.jpg";
 import dnaModel from "@/assets/bio-dna-model.jpg";
 import hydraulic from "@/assets/summer-2025-s25-11.jpg";
@@ -47,10 +49,10 @@ const themes = [
   },
   {
     name: "Robotics Adventure",
-    img: balloonCar,
-    alt: "A balloon-powered car",
-    text: "Children build something that moves and learn what makes it go.",
-    activities: ["Build a simple circuit and light it up", "Assemble a motorized creation", "Test it, fix it and make it faster"],
+    img: null,
+    alt: "",
+    text: "Children build a robot that moves and learn what makes it go.",
+    activities: ["Build a scribble bot from a cup, a battery, a motor and markers", "Watch it draw and see how the motor makes it move", "Change the design and compare the drawings"],
     photo2: null,
     alt2: "",
   },
@@ -82,7 +84,7 @@ function BirthdayPage() {
           <div className="theme-grid">
             {themes.map((t) => (
               <article className="theme-card" key={t.name}>
-                <img src={t.img} alt={t.alt} loading="lazy" />
+                {t.img ? <img src={t.img} alt={t.alt} loading="lazy" /> : <Slides slides={scribbleBotSlides} label="Robotics Adventure photos" />}
                 <div>
                   <h3>{t.name}</h3>
                   <p>{t.text}</p>

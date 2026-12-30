@@ -3,6 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { PageIntro, SiteLayout, SectionHeading } from "@/components/site/SiteLayout";
 import { AmpText } from "@/components/site/program-parts";
 import "@/components/site/program-parts.css";
+import { Slides } from "@/components/site/Slides";
 import { CurriculumTracks } from "@/components/site/CurriculumTracks";
 import { learningAreas, learningOutcomes, otherPrograms, type Program } from "@/lib/site-data";
 import discoveryImage from "@/assets/lab-pixel-art.jpg";
@@ -25,7 +26,9 @@ function ProgramBlock({ program }: { program: Program }) {
   return (
     <article className="program-block" id={program.slug}>
       <div className="program-block__media">
-        {program.image ? (
+        {program.slides ? (
+          <Slides slides={program.slides} label={`${program.name} photos`} />
+        ) : program.image ? (
           <img src={program.image} alt={program.imageAlt} loading="lazy" style={{ objectPosition: program.imagePosition }} />
         ) : (
           <div className="program-block__icon" aria-hidden="true">⚙</div>

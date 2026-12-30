@@ -4,8 +4,12 @@ import workshopImg from "@/assets/summer-2025-s25-01.jpg";
 import scienceImg from "@/assets/lab-pipetting.jpg";
 import biomedImg from "@/assets/summer-2025-s25-11.jpg";
 import customImg from "@/assets/summer-2025-s25-05.jpg";
-import roboticsImg from "@/assets/eng-balloon-car.jpg";
-import engineeringImg2 from "@/assets/summer-2025-s25-09.jpg";
+import engineeringImg from "@/assets/eng-balloon-car.jpg";
+import roboticsVideo from "@/assets/robotics-card.mp4";
+import roboticsPoster from "@/assets/robotics-card-poster.jpg";
+import scribbleGroup from "@/assets/robotics-scribble-group.jpg";
+import scribbleTable1 from "@/assets/robotics-scribble-table-1.jpg";
+import scribbleTable2 from "@/assets/robotics-scribble-table-2.jpg";
 import birthdayImg from "@/assets/summer-2025-s25-04.jpg";
 
 /*
@@ -36,6 +40,10 @@ export type Program = {
   image?: string;
   imagePosition?: string;
   imageAlt?: string;
+  /** A short looping video shown instead of the image on cards. */
+  video?: { src: string; poster: string };
+  /** Photo slides shown wherever this learning area is shown in detail. */
+  slides?: { src: string; alt: string; caption: string }[];
   details: ProgramDetails;
 };
 
@@ -95,6 +103,16 @@ export const programFormats: Program[] = [
   },
 ];
 
+export const scribbleBotSlides = [
+  { src: scribbleGroup, alt: "Five children holding up the scribble bots they built", caption: "Scribble bots: each child built a robot from a cup, a battery, a motor and markers." },
+  { src: scribbleTable1, alt: "Four children watching scribble bots draw on a long sheet of paper", caption: "The motor shakes the bot, and the marker legs draw as it moves." },
+  { src: scribbleTable2, alt: "Scribble bots drawing colorful lines on paper while children watch", caption: "Comparing the drawings to see how each bot's design changed its path." },
+];
+
+function robotSlides() {
+  return scribbleBotSlides;
+}
+
 /** Learning areas appear inside every format. */
 export const learningAreas: Program[] = [
   {
@@ -120,9 +138,9 @@ export const learningAreas: Program[] = [
       "Children work like engineers: define the problem, pick materials, build a prototype and improve it using what the test shows.",
     activities: ["Balloon-powered cars and force", "Structures and civil engineering missions", "Choosing materials against design constraints"],
     outcomes: ["Problem-solving", "Creativity and innovation", "Resilience and perseverance"],
-    image: engineeringImg2,
+    image: engineeringImg,
     imagePosition: "center 45%",
-    imageAlt: "Two learners building with craft sticks, small blocks and tubing",
+    imageAlt: "A balloon-powered car built by a learner",
     details: { ...baseDetails },
   },
   {
@@ -148,10 +166,8 @@ export const learningAreas: Program[] = [
       "Children build simple robots from batteries, circuits, switches, motors and mechanical parts, and learn why each part is needed.",
     activities: ["Building electrical circuits", "Constructing simple robots", "Designing motorized creations"],
     outcomes: ["Critical thinking", "Creativity and innovation", "Confidence and independence"],
-    // Closest real photo available. Swap for a real robotics photo when you have one.
-    image: roboticsImg,
-    imagePosition: "center 45%",
-    imageAlt: "A balloon-powered car built by a learner",
+    video: { src: roboticsVideo, poster: roboticsPoster },
+    slides: robotSlides(),
     details: { ...baseDetails },
   },
 ];

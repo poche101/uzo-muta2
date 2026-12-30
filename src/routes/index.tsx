@@ -9,6 +9,7 @@ import { InterestCta, RegisterCta } from "@/components/site/RegisterCta";
 import { CurriculumTracks } from "@/components/site/CurriculumTracks";
 import { categories, locationLabel, offerings } from "@/lib/programs-data";
 import "@/components/site/program-parts.css";
+import "@/components/site/slides.css";
 import { learningAreas, learningOutcomes } from "@/lib/site-data";
 import f26 from "@/assets/fall-2026-2.jpg";
 import trio from "@/assets/lab-coats-trio.jpg";
@@ -133,7 +134,9 @@ function HomePage() {
           <div className="hub-program-grid hub-program-grid--four">
             {learningAreas.map((program) => (
               <article className="hub-program-card" key={program.slug}>
-                {program.image ? (
+                {program.video ? (
+                  <video className="program-media-video" src={program.video.src} poster={program.video.poster} autoPlay muted loop playsInline preload="metadata" aria-label="Children testing scribble bots that draw on paper" />
+                ) : program.image ? (
                   <img src={program.image} alt={program.imageAlt} style={{ objectPosition: program.imagePosition }} loading="lazy" />
                 ) : (
                   <div className="program-block__icon hub-program-card__icon" aria-hidden="true">⚙</div>

@@ -3,6 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 
 import { FallAfterSchool } from "@/components/site/FallAfterSchool";
 import { SummerShowcase } from "@/components/site/SummerShowcase";
+import { ScribbleBots } from "@/components/site/ScribbleBots";
 import { ActionLink, PageIntro, SiteLayout, SectionHeading } from "@/components/site/SiteLayout";
 import sessionPhoto from "@/assets/fall-2026-2.jpg";
 
@@ -41,6 +42,7 @@ function EventsPage() {
       </section>
       <FallAfterSchool />
       <SummerShowcase />
+      <ScribbleBots />
       <section className="section-block section-block--compact">
         <div className="site-content">
           <SectionHeading eyebrow="Recent and upcoming" title="A shared question can start anywhere." description="Each gallery is a photo record of a real session. Browse them to see the materials, the teamwork and the kind of afternoon your child can expect, then contact UzoMuta STEM to ask about the next date." />

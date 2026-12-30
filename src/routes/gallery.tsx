@@ -6,6 +6,9 @@ import "@/components/site/program-parts.css";
 import { getPublishedPosts } from "@/lib/admin.functions";
 import { galleryCategories } from "@/lib/gallery-data";
 import { summerVideos } from "@/components/site/summer-videos";
+import { roboticsVideos } from "@/components/site/robotics-media";
+import { Slides } from "@/components/site/Slides";
+import "@/components/site/slides.css";
 import video2026 from "@/assets/fall-2026.mp4";
 import video2025 from "@/assets/fall-2025.mp4";
 import video2025as from "@/assets/fall-2025-after-school.mp4";
@@ -15,6 +18,7 @@ import poster2026 from "@/assets/fall-2026-3.jpg";
 import introImage from "@/assets/lab-coats-trio.jpg";
 
 const allVideos = [
+  ...roboticsVideos.map((v) => ({ src: v.src, poster: v.poster, title: v.title, note: v.note })),
   ...summerVideos.map((v) => ({ src: v.src, poster: v.poster, title: v.title, note: v.note })),
   { src: video2025as, poster: poster2025as, title: "After-School Programs", note: "A session in action: lab coats, balloons and observations" },
   { src: video2025, poster: posterEggs, title: "After-School Programs", note: "Testing how an egg behaves in water" },
@@ -110,7 +114,11 @@ function GalleryPage() {
                 <div className="gallery-cat" key={c.id} id={c.id}>
                   <SectionHeading eyebrow="Gallery" title={c.title} />
                   <p className="gallery-cat__intro">{c.intro}</p>
-                  {c.photos.length > 0 ? (
+                  {c.slides && c.photos.length > 0 ? (
+                    <div className="gallery-slides">
+                      <Slides slides={c.photos} label={`${c.title} photos`} />
+                    </div>
+                  ) : c.photos.length > 0 ? (
                     <div className="photo-grid photo-grid--portrait">
                       {c.photos.map((item) => (
                         <figure className="photo-tile" key={item.src}>

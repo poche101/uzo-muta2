@@ -1,0 +1,100 @@
+.slides {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #1d2b1f;
+}
+
+.slides__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.slides__track::-webkit-scrollbar {
+  display: none;
+}
+
+.slides__slide {
+  position: relative;
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+}
+
+.slides__slide img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.slides__slide figcaption {
+  padding: 0.6rem 0.9rem 2.2rem;
+  background: #1d2b1f;
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.slides__btn {
+  position: absolute;
+  top: 40%;
+  display: grid;
+  width: 2.6rem;
+  height: 2.6rem;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 90%);
+  color: var(--brand-forest);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.slides__btn--prev {
+  left: 0.5rem;
+}
+
+.slides__btn--next {
+  right: 0.5rem;
+}
+
+.slides__dots {
+  position: absolute;
+  right: 0;
+  bottom: 0.7rem;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.slides__dots button {
+  width: 0.65rem;
+  height: 0.65rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 45%);
+  cursor: pointer;
+}
+
+.slides__dots button[aria-current="true"] {
+  background: var(--brand-gold);
+}
+
+.program-media-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.45;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.gallery-slides {
+  max-width: 34rem;
+}

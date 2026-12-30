@@ -37,9 +37,13 @@ import as3 from "@/assets/fall-2025-as-3.jpg";
 import as4 from "@/assets/fall-2025-as-4.jpg";
 import as9 from "@/assets/fall-2025-as-9.jpg";
 
+import { scribbleBotSlides } from "@/lib/site-data";
+
 export type GalleryPhoto = { src: string; alt: string; caption: string };
 export type GalleryCategory = {
   id: string;
+  /** Show the photos as a slideshow instead of a grid. */
+  slides?: boolean;
   title: string;
   intro: string;
   photos: GalleryPhoto[];
@@ -68,9 +72,10 @@ export const galleryCategories: GalleryCategory[] = [
   },
   {
     id: "robotics",
+    slides: true,
     title: "Robotics and Technology",
-    intro: "Circuits, switches, motors and simple robots. Photos from this area will be added as sessions are captured.",
-    photos: [],
+    intro: "Circuits, batteries and motors. Children built scribble bots, then tested them and compared how each design drew.",
+    photos: scribbleBotSlides.map((x) => ({ src: x.src, alt: x.alt, caption: x.caption })),
   },
   {
     id: "chemistry",
