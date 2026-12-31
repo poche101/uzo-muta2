@@ -4,7 +4,7 @@ import workshopImg from "@/assets/summer-2025-s25-01.jpg";
 import scienceImg from "@/assets/lab-pipetting.jpg";
 import biomedImg from "@/assets/summer-2025-s25-11.jpg";
 import customImg from "@/assets/summer-2025-s25-05.jpg";
-import engineeringImg from "@/assets/eng-balloon-car.jpg";
+import engineeringImg from "@/assets/summer-2025-s25-09.jpg";
 import roboticsVideo from "@/assets/robotics-card.mp4";
 import roboticsPoster from "@/assets/robotics-card-poster.jpg";
 import scribbleGroup from "@/assets/robotics-scribble-group.jpg";
@@ -139,8 +139,8 @@ export const learningAreas: Program[] = [
     activities: ["Balloon-powered cars and force", "Structures and civil engineering missions", "Choosing materials against design constraints"],
     outcomes: ["Problem-solving", "Creativity and innovation", "Resilience and perseverance"],
     image: engineeringImg,
-    imagePosition: "center 45%",
-    imageAlt: "A balloon-powered car built by a learner",
+    imagePosition: "center 62%",
+    imageAlt: "Two learners assembling a model from craft sticks, small parts and tubing at a worktable",
     details: { ...baseDetails },
   },
   {
