@@ -132,7 +132,7 @@ export const offerings: Offering[] = [
 /** The announcement banner shown at the top of every page. Set `show` to false to hide it. */
 export const winterBanner = {
   show: true,
-  text: "Winter 2027 registration is open in Bedford.",
+  text: "Winter 2027 STEM Programs | Bedford, MA |",
   linkLabel: "Register Now",
   url: BEDFORD_WINTER_2027_URL,
 };

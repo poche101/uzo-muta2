@@ -1,7 +1,7 @@
 import "./program-parts.css";
 
 /** The two educational models, worded the same everywhere on the site. */
-export function CurriculumTracks({ heading = true }: { heading?: boolean }) {
+export function CurriculumTracks({ heading = true, note = true }: { heading?: boolean; note?: boolean }) {
   return (
     <section className="tracks" aria-labelledby={heading ? "tracks-title" : undefined}>
       <div className="site-content">
@@ -28,9 +28,11 @@ export function CurriculumTracks({ heading = true }: { heading?: boolean }) {
             </p>
           </article>
         </div>
-        <p className="tracks__note">
+        {note ? (
+          <p className="tracks__note">
           Our curriculum is more than a collection of experiments or robotics kits. Every activity has a clear learning objective and asks children to investigate, question, reason, design, test, troubleshoot and innovate. We are not only developing future engineers. We are developing curious, creative, confident and independent thinkers.
         </p>
+        ) : null}
       </div>
     </section>
   );

@@ -2476,15 +2476,14 @@
 .hub-hero h1,
 .hub-join h2,
 .hub-why h2 {
-  max-width: 16ch;
+  max-width: none;
   color: #fff;
   font-size: clamp(2.3rem, 5vw, 3.4rem);
   line-height: 1.05;
 }
 
 .hub-hero p,
-.hub-join p,
-.hub-why p {
+.hub-join p {
   max-width: 36rem;
   margin-top: 1.1rem;
   color: #fff;
@@ -2599,6 +2598,58 @@
 
 .hub-why .hub-btn {
   margin-top: 1.6rem;
+}
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.why-grid li {
+  grid-column: span 2;
+  padding: 1.2rem 1.3rem;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 10%);
+}
+
+.why-grid li:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.why-grid strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--brand-gold);
+  font-size: 1.1rem;
+}
+
+.why-grid span {
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.hub-why .why-mission {
+  max-width: none;
+  margin-top: 1.8rem;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+@media (max-width: 54rem) {
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-grid li,
+  .why-grid li:nth-child(n + 4) {
+    grid-column: auto;
+  }
 }
 
 .hub-space {

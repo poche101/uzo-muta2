@@ -10,21 +10,14 @@ import { CurriculumTracks } from "@/components/site/CurriculumTracks";
 import { categories, locationLabel, offerings } from "@/lib/programs-data";
 import "@/components/site/program-parts.css";
 import "@/components/site/slides.css";
-import { learningAreas, learningOutcomes } from "@/lib/site-data";
-import f26 from "@/assets/fall-2026-2.jpg";
-import trio from "@/assets/lab-coats-trio.jpg";
-import s01 from "@/assets/summer-2025-s25-01.jpg";
-import s12 from "@/assets/summer-2025-s25-12.jpg";
+import { learningAreas } from "@/lib/site-data";
 import heroVideo from "@/assets/hero-montage.mp4";
 import heroPoster from "@/assets/hero-montage-poster.jpg";
 import doorPhoto from "@/assets/lab-coats-door.jpg";
 import dnaModel from "@/assets/bio-dna-model.jpg";
 import s13 from "@/assets/summer-2025-s25-13.jpg";
-import nucleic from "@/assets/bio-nucleic-lesson.jpg";
 import petri from "@/assets/lab-petri-dishes.jpg";
-import s05 from "@/assets/summer-2025-s25-05.jpg";
 import s14 from "@/assets/summer-2025-s25-14.jpg";
-import dnaPoster from "@/assets/bio-dna-poster.jpg";
 import s04 from "@/assets/summer-2025-s25-04.jpg";
 import joinImage from "@/assets/lab-cylinder.jpg";
 
@@ -42,15 +35,20 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
+const whyChoose = [
+  { title: "Understanding Beyond Experimentation", copy: "Children don\u2019t just perform experiments or follow instructions. They investigate how and why things happen, developing a deeper understanding of scientific principles." },
+  { title: "Real-World Science and Engineering", copy: "Children apply scientific knowledge to meaningful, real-world challenges, connecting what they learn to the world around them." },
+  { title: "Purposefully Designed Curriculum", copy: "Our curriculum is intentionally structured around age-appropriate learning objectives, with interconnected activities that build knowledge, skills and understanding." },
+  { title: "Creativity, Innovation and Independent Thinking", copy: "Children are encouraged to question, explore different possibilities, develop their own solutions, test ideas and learn from failure rather than simply follow predetermined steps." },
+  { title: "Leadership, Collaboration and Confidence", copy: "Through hands-on challenges, children learn to communicate their ideas, take initiative, work collaboratively, make decisions and build confidence in their abilities." },
+];
+
 const labPhotos = [
   { src: doorPhoto, pos: "center 30%", alt: "Five children in lab coats and goggles at the door of a laboratory", cap: "Lab coats and goggles: working like scientists" },
   { src: dnaModel, pos: "center 30%", alt: "A girl holding a bead model of DNA", cap: "Modeling the structure of DNA" },
   { src: s13, pos: "center 45%", alt: "Learners and an instructor building at a table beneath a screen showing a build guide", cap: "Following a design guide to build a model" },
-  { src: nucleic, pos: "center 40%", alt: "An instructor with a guitar in front of a nucleic acid whiteboard lesson", cap: "Learning how DNA stores information" },
   { src: petri, pos: "center 50%", alt: "Labelled petri dishes set out for an investigation", cap: "Labelled petri dishes for a biology investigation" },
-  { src: s05, pos: "center 58%", alt: "An instructor and a group of learners gathered around a table", cap: "Hearing the challenge before the build begins" },
   { src: s14, pos: "center 40%", alt: "An instructor helping learners fill syringes and tubing", cap: "Filling syringes to test how liquid pressure moves an arm" },
-  { src: dnaPoster, pos: "center 30%", alt: "A girl standing in front of a DNA poster she presented", cap: "Presenting what she learned about DNA" },
   { src: s04, pos: "center 28%", alt: "Two smiling learners beside the artificial leg model they built", cap: "An artificial leg model, built and tested" },
 ];
 
@@ -86,9 +84,9 @@ function HomePage() {
 
       <section className="upcoming" id="upcoming" aria-labelledby="upcoming-title">
         <div className="site-content">
-          <h2 id="upcoming-title">Upcoming Programs</h2>
+          <h2 id="upcoming-title">Available and Upcoming Programs</h2>
           <p className="upcoming__intro">
-            Choose a category to see programs by town. Programs that are not open yet have an interest list, so you hear first.
+            Register where enrollment is open. For programs that are not open yet, join the interest list and you will hear first.
           </p>
           <div className="upcoming__grid">
             {categories.map((c) => {
@@ -110,27 +108,10 @@ function HomePage() {
 
       <section className="hub-programs" id="programs">
         <div className="site-content">
-          <h2>Programs for every schedule</h2>
+          <h2>What children explore</h2>
           <p className="formats-areas__lead">
-            Choose the format that fits your family. Inside every one of them, children explore the same learning areas below.
+            Every program, in every format, draws on these learning areas.
           </p>
-          <div className="hub-program-grid hub-program-grid--four">
-            {[
-              { c: categories[0]!, img: f26, alt: "Children working with cups of water and wooden sticks", pos: "center 18%", line: "Weekly sessions, one idea at a time." },
-              { c: categories[1]!, img: s01, alt: "An instructor holding up a sample while learners look", pos: "center 30%", line: "One focused project in a weekend." },
-              { c: categories[2]!, img: trio, alt: "Three children in lab coats and goggles", pos: "center 30%", line: "Multi-day missions with a real problem to solve." },
-              { c: categories[3]!, img: s12, alt: "Two learners building with craft sticks", pos: "center 55%", line: "Learn through the week off." },
-            ].map(({ c, img, alt, pos }) => (
-              <article className="hub-program-card" key={c.slug}>
-                <img src={img} alt={alt} style={{ objectPosition: pos }} loading="lazy" />
-                <h3><AmpText text={c.label} /></h3>
-                <p>{c.intro}</p>
-                <Link className="register-cta" to={c.path}>Choose a location</Link>
-              </article>
-            ))}
-          </div>
-
-          <h2 className="formats-areas__sub">What children explore</h2>
           <div className="hub-program-grid hub-program-grid--four">
             {learningAreas.map((program) => (
               <article className="hub-program-card" key={program.slug}>
@@ -153,25 +134,22 @@ function HomePage() {
         </div>
       </section>
 
-      <CurriculumTracks />
+      <CurriculumTracks note={false} />
 
       <section className="hub-why">
         <div className="site-content">
-          <h2>Why choose UzoMuta STEM</h2>
-          <p>
-            Our curriculum bridges the gap between scientific knowledge and real-world application. Children do not only see what happens. They learn how and why it happens, then use that understanding to solve problems.
-          </p>
-          <p>
-            Sessions are hands-on and predominantly screen-free. No prior STEM experience is required, only curiosity and a willingness to ask questions.
-          </p>
-          <ul className="outcomes-grid" aria-label="What children develop">
-            {learningOutcomes.map((o) => (
-              <li key={o.title}>
-                <strong>{o.title}</strong>
-                <span>{o.copy}</span>
+          <h2>Why Choose UzoMuta STEM?</h2>
+          <ul className="why-grid">
+            {whyChoose.map((w) => (
+              <li key={w.title}>
+                <strong>{w.title}</strong>
+                <span>{w.copy}</span>
               </li>
             ))}
           </ul>
+          <p className="why-mission">
+            Our mission goes beyond STEM education. We are not simply developing future engineers. We are developing curious, creative, confident and independent thinkers.
+          </p>
           <Link className="hub-btn hub-btn--light" to="/about">Learn about us</Link>
         </div>
       </section>
